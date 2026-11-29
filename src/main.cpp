@@ -7,7 +7,7 @@
 #include "ContainerError.h"
 #include <sstream>
 
-#define ADD_DEFAULTS
+// #define ADD_DEFAULTS
 // #define DEMONSTRATE_ERRORS
 
 int main()
@@ -70,30 +70,22 @@ int main()
         while (true)
         {
             std::cout << '\n';
-            std::cout << "1 - выбрать таблицу класса\n";
-            std::cout << "2 - добавить объект\n";
-            std::cout << "3 - изменить объект\n";
-            std::cout << "4 - удалить объект\n";
-            std::cout << "0 - завершить программу\n";
-            std::cout << "Действие ";
-            int action = input::read_int(std::cin, 0, 4, "действие");
-            if (action == 0)
-                break;
-
-            std::cout << '\n';
             std::cout << "1 - самосвал (DumpTruck)\n";
             std::cout << "2 - автобус (Bus)\n";
             std::cout << "3 - троллейбус (Trolleybus)\n";
+            std::cout << "0 - завершить программу\n";
             std::cout << "Класс ";
-            int type = input::read_int(std::cin, 1, 3, "класс");
+            int type = input::read_int(std::cin, 0, 3, "класс");
+            if (type == 0)
+                break;
 
             try
             {
                 switch (type)
                 {
-                case 1: Interaction(dump_trucks).run(action); break;
-                case 2: Interaction(buses).run(action); break;
-                case 3: Interaction(trolleybuses).run(action); break;
+                case 1: Interaction(dump_trucks).run(); break;
+                case 2: Interaction(buses).run(); break;
+                case 3: Interaction(trolleybuses).run(); break;
                 default: throw InputError(ErrorCode::ValueOutOfRange, "Неизвестный класс транспорта", "класс");
                 }
             }

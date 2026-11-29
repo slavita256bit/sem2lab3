@@ -2,7 +2,6 @@
 #define SEM2LAB3_BINARY_TREE_TPP
 #include "BinaryTree.h"
 #include <format>
-#include <ranges>
 #include <utility>
 #include "ContainerError.h"
 
@@ -112,16 +111,33 @@ void BinaryTree<T>::swap(BinaryTree& other) noexcept
     std::swap(right, other.right);
 }
 
+// Поиск объекта по номеру строки
+template<typename T>
+const T* BinaryTree<T>::find_by_index(int& number) const
+{
+    if (empty())
+        return nullptr;
+
+    if (left)
+        if (const T* object = left->find_by_index(number))
+            return object;
+
+    if (number-- == 0)
+        return value;
+
+    return right ? right->find_by_index(number) : nullptr;
+}
+
 // Копирование объекта по номеру строки
 template<typename T>
 T BinaryTree<T>::operator[](int number)
 {
-    if (number < 0 || number >= size())
+    int index = number;
+    const T* object = number < 0 ? nullptr : find_by_index(index);
+    if (!object)
         throw ContainerError(ErrorCode::InvalidIndex, "Неверный номер объекта", number);
 
-    auto objects = iterate(*this);
-
-    return *std::ranges::next(objects.begin(), number);
+    return *object;
 }
 
 // Поиск объекта по всем полям
@@ -153,6 +169,22 @@ void BinaryTree<T>::print_header(std::ostream& stream) const
     stream << '\n';
 }
 
+// Рекурсивный вывод строк по порядку ключа
+template<typename T>
+void BinaryTree<T>::print_rows(std::ostream& stream, int& number) const
+{
+    if (empty())
+        return;
+
+    if (left)
+        left->print_rows(stream, number);
+
+    stream << std::format("{:<3}  ", number++) << *value << '\n';
+
+    if (right)
+        right->print_rows(stream, number);
+}
+
 // Вывод строк таблицы класса
 template<typename T>
 std::ostream& operator<<(std::ostream& stream, const BinaryTree<T>& tree)
@@ -163,8 +195,8 @@ std::ostream& operator<<(std::ostream& stream, const BinaryTree<T>& tree)
         return stream;
     }
 
-    for (auto [index, object] : std::views::enumerate(iterate(tree)))
-        stream << std::format("{:<3}  ", index) << object << '\n';
+    int number = 0;
+    tree.print_rows(stream, number);
 
     return stream;
 }
@@ -180,7 +212,10 @@ bool BinaryTree<T>::empty() const
 template<typename T>
 int BinaryTree<T>::size() const
 {
-    return static_cast<int>(std::ranges::distance(iterate(*this)));
+    if (empty())
+        return 0;
+
+    return 1 + (left ? left->size() : 0) + (right ? right->size() : 0);
 }
 
 // Удаление объектов и поддеревьев

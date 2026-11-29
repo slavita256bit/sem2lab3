@@ -5,9 +5,7 @@
 
 ...
 
-Итераторы
 */
-#include "BinaryTreeIterator.h"
 #include <ostream>
 
 template<typename T>
@@ -30,6 +28,8 @@ private:
     void swap(BinaryTree& other) noexcept;                       // Поменять два поддерева местами
     BinaryTree* find_smallest();                                 // Поиск наименьшего узла
     BinaryTree*& get_target_child(const T& object);              // Выбор ветви по ключу
+    const T* find_by_index(int& number) const;                                                      // Поиск объекта по номеру строки
+    void print_rows(std::ostream& stream, int& number) const;                                      // Вывод строк таблицы
     BinaryTree* insertion_node(const T& object);                 // Поиск места для вставки
 
 public:
@@ -54,8 +54,6 @@ public:
     void clear();                                        // Удаление объектов и поддеревьев
     void print_header(std::ostream& stream) const;       // Вывод шапки таблицы
 
-    friend std::generator<const T&> iterate<T>(const BinaryTree& tree);                // Обход по порядку ключа
-    // friend std::generator<const T&> iterate_reverse<T>(const BinaryTree& tree);     // Обход в обратном порядке
     friend std::ostream& operator<< <T>(std::ostream& stream, const BinaryTree& tree); // Вывод таблицы класса
 };
 

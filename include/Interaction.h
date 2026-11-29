@@ -20,7 +20,7 @@ private:
 public:
     explicit Interaction(BinaryTree<T>& tree) : tree(tree) {}
 
-    void run(int action);                                         // Выполнение действия меню
+    void run();                                                   // Выполнение действия меню
 };
 
 #include "Interaction.tpp"
