@@ -1,6 +1,5 @@
 #include "Bus.h"
 #include <iostream>
-#include "Input.h"
 #include <format>
 
 // Получение номера маршрута
@@ -21,9 +20,9 @@ bool Bus::change_field(VehicleField field)
     if (field != VehicleField::Route)
         return PassengerVehicle::change_field(field);
 
-    std::cout << "Новое значение ";
-    auto value = input::read_int(std::cin, 1, MAX_ROUTE, ROUTE_FIELD_NAME);
-    if (std::cin)
+    std::cout << "Новое значение: ";
+    int value = 0;
+    if (std::cin >> value)
         this->set_route(value);
 
     return static_cast<bool>(std::cin);
@@ -42,9 +41,9 @@ std::istream& operator>>(std::istream& stream, Bus& object)
     stream >> static_cast<PassengerVehicle&>(object);
     if (!stream)
         return stream;
-    std::cout << ROUTE_FIELD_NAME << ' ';
-    auto value = input::read_int(stream, 1, MAX_ROUTE, ROUTE_FIELD_NAME);
-    if (stream)
+    std::cout << ROUTE_FIELD_NAME << ": ";
+    int value = 0;
+    if (stream >> value)
         object.set_route(value);
 
     return stream;

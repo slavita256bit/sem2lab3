@@ -16,7 +16,6 @@ public:
     Trolleybus(const String& brand, int year, int seats, double battery_capacity)
         : PassengerVehicle(brand, year, seats), battery_capacity(battery_capacity)
     {
-        this->set_battery_capacity(this->battery_capacity);
         std::clog << "+ Trolleybus [" << this->get_brand() << "]" << '\n';
     }
 

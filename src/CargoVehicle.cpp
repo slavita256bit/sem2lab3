@@ -1,6 +1,5 @@
 #include "CargoVehicle.h"
 #include <iostream>
-#include "Input.h"
 #include <format>
 
 // Получение грузоподъёмности
@@ -21,9 +20,9 @@ bool CargoVehicle::change_field(VehicleField field)
     if (field != VehicleField::Payload)
         return Vehicle::change_field(field);
 
-    std::cout << PAYLOAD_FIELD_NAME << ", т ";
-    auto value = input::read_positive(std::cin, PAYLOAD_FIELD_NAME);
-    if (std::cin)
+    std::cout << PAYLOAD_FIELD_NAME << ", т: ";
+    double value = 0;
+    if (std::cin >> value)
         this->set_payload(value);
 
     return static_cast<bool>(std::cin);
@@ -42,9 +41,9 @@ std::istream& operator>>(std::istream& stream, CargoVehicle& object)
     stream >> static_cast<Vehicle&>(object);
     if (!stream)
         return stream;
-    std::cout << PAYLOAD_FIELD_NAME << " (т) ";
-    auto value = input::read_positive(stream, PAYLOAD_FIELD_NAME);
-    if (stream)
+    std::cout << PAYLOAD_FIELD_NAME << " (т): ";
+    double value = 0;
+    if (stream >> value)
         object.set_payload(value);
 
     return stream;

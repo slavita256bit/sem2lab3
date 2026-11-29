@@ -1,6 +1,5 @@
 #include "PassengerVehicle.h"
 #include <iostream>
-#include "Input.h"
 #include <format>
 
 // Получение числа мест
@@ -21,9 +20,9 @@ bool PassengerVehicle::change_field(VehicleField field)
     if (field != VehicleField::Seats)
         return Vehicle::change_field(field);
 
-    std::cout << "Новое значение ";
-    auto value = input::read_int(std::cin, 1, MAX_SEATS, SEATS_FIELD_NAME);
-    if (std::cin)
+    std::cout << "Новое значение: ";
+    int value = 0;
+    if (std::cin >> value)
         this->set_seats(value);
 
     return static_cast<bool>(std::cin);
@@ -41,9 +40,9 @@ std::istream& operator>>(std::istream& stream, PassengerVehicle& object)
     stream >> static_cast<Vehicle&>(object);
     if (!stream)
         return stream;
-    std::cout << SEATS_FIELD_NAME << ' ';
-    auto value = input::read_int(stream, 1, MAX_SEATS, SEATS_FIELD_NAME);
-    if (stream)
+    std::cout << SEATS_FIELD_NAME << ": ";
+    int value = 0;
+    if (stream >> value)
         object.set_seats(value);
 
     return stream;

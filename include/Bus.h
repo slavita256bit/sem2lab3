@@ -15,7 +15,6 @@ public:
     Bus(const String& brand, int year, int seats, int route)
         : PassengerVehicle(brand, year, seats), route(route)
     {
-        this->set_route(this->route);
         std::clog << "+ Bus [" << this->get_brand() << "]" << '\n';
     }
 

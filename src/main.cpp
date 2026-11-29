@@ -31,9 +31,11 @@ int main()
         std::cout << "2 - автобус (Bus)\n";
         std::cout << "3 - троллейбус (Trolleybus)\n";
         std::cout << "0 - завершить программу\n";
-        std::cout << "Класс ";
-        int type = input::read_int(std::cin, 0, 3, "класс");
-        if (!std::cin || type == 0)
+        std::cout << "Класс: ";
+        int type = 0;
+        if (!input::read_choice(std::cin, type, 0, 3))
+            continue;
+        if (type == 0)
             break;
 
         switch (type)

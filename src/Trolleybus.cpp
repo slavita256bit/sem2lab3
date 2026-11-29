@@ -1,6 +1,5 @@
 #include "Trolleybus.h"
 #include <iostream>
-#include "Input.h"
 #include <format>
 
 // Получение ёмкости аккумулятора
@@ -18,8 +17,8 @@ void Trolleybus::set_battery_capacity(double value)
 // Ввод ёмкости аккумулятора
 void Trolleybus::read_battery_capacity(std::istream& stream)
 {
-    auto value = input::read_positive(stream, BATTERY_CAPACITY_FIELD_NAME);
-    if (stream)
+    double value = 0;
+    if (stream >> value)
         this->set_battery_capacity(value);
 }
 
@@ -29,7 +28,7 @@ bool Trolleybus::change_field(VehicleField field)
     if (field != VehicleField::BatteryCapacity)
         return PassengerVehicle::change_field(field);
 
-    std::cout << "Новое значение ";
+    std::cout << "Новое значение: ";
     this->read_battery_capacity(std::cin);
 
     return static_cast<bool>(std::cin);
@@ -48,7 +47,7 @@ std::istream& operator>>(std::istream& stream, Trolleybus& object)
     stream >> static_cast<PassengerVehicle&>(object);
     if (!stream)
         return stream;
-    std::cout << BATTERY_CAPACITY_FIELD_NAME << " (кВт·ч) ";
+    std::cout << BATTERY_CAPACITY_FIELD_NAME << " (кВт·ч): ";
     object.read_battery_capacity(stream);
 
     return stream;

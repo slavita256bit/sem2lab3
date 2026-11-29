@@ -1,6 +1,5 @@
 #include "Vehicle.h"
 #include <iostream>
-#include "Input.h"
 #include <format>
 
 // Получение марки
@@ -32,16 +31,16 @@ bool Vehicle::change_field(VehicleField field)
 {
     if (field == VehicleField::Brand)
     {
-        std::cout << "Новая " << BRAND_FIELD_NAME << ' ';
-        auto value = input::read_brand(std::cin);
-        if (std::cin)
+        std::cout << "Новая " << BRAND_FIELD_NAME << ": ";
+        String value;
+        if (std::cin >> value)
             this->set_brand(value);
     }
     else if (field == VehicleField::Year)
     {
-        std::cout << "Новое значение ";
-        auto value = input::read_int(std::cin, MIN_YEAR, CURRENT_YEAR, YEAR_FIELD_NAME);
-        if (std::cin)
+        std::cout << "Новое значение: ";
+        int value = 0;
+        if (std::cin >> value)
             this->set_year(value);
     }
     else
@@ -58,14 +57,14 @@ void Vehicle::print_header(std::ostream& stream) const
 
 std::istream& operator>>(std::istream& stream, Vehicle& object)
 {
-    std::cout << BRAND_FIELD_NAME << ' ';
-    String brand = input::read_brand(stream);
-    if (!stream)
+    std::cout << BRAND_FIELD_NAME << ": ";
+    String brand;
+    if (!(stream >> brand))
         return stream;
     object.set_brand(brand);
-    std::cout << YEAR_FIELD_NAME << " выпуска ";
-    auto value = input::read_int(stream, MIN_YEAR, CURRENT_YEAR, YEAR_FIELD_NAME);
-    if (stream)
+    std::cout << YEAR_FIELD_NAME << " выпуска: ";
+    int value = 0;
+    if (stream >> value)
         object.set_year(value);
 
     return stream;

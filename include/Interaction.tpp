@@ -14,9 +14,9 @@ void Interaction<T>::run()
     std::cout << "3 - изменить объект\n";
     std::cout << "4 - удалить объект\n";
     std::cout << "0 - вернуться к выбору класса\n";
-    std::cout << "Действие ";
-    int action = input::read_int(std::cin, 0, 4, "действие");
-    if (!std::cin || action == 0)
+    std::cout << "Действие: ";
+    int action = 0;
+    if (!input::read_choice(std::cin, action, 0, 4) || action == 0)
         return;
 
     if (action == 1)
@@ -34,9 +34,9 @@ void Interaction<T>::run()
         if (count == 0)
             return;
 
-        std::cout << "Номер объекта ";
-        int number = input::read_int(std::cin, 0, count - 1, "номер объекта");
-        if (!std::cin)
+        std::cout << "Номер объекта: ";
+        int number = 0;
+        if (!input::read_choice(std::cin, number, 0, count - 1))
             return;
         if (action == 3)
             this->edit_object(number);

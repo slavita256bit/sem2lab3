@@ -13,7 +13,6 @@ public:
     CargoVehicle() : CargoVehicle("NoBrand", 2020, 1.0) {}
     CargoVehicle(const String& brand, int year, double payload) : Vehicle(brand, year), payload(payload)
     {
-        this->set_payload(this->payload);
         std::clog << "+ CargoVehicle [" << this->get_brand() << "]" << '\n';
     }
 

@@ -14,7 +14,6 @@ public:
     DumpTruck(const String& brand, int year, double payload, double body_volume)
         : CargoVehicle(brand, year, payload), body_volume(body_volume)
     {
-        this->set_body_volume(this->body_volume);
         std::clog << "+ DumpTruck [" << this->get_brand() << "]" << '\n';
     }
 

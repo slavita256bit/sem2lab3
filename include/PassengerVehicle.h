@@ -15,7 +15,6 @@ public:
     PassengerVehicle(const String& brand, int year, int seats)
         : Vehicle(brand, year), seats(seats)
     {
-        this->set_seats(this->seats);
         std::clog << "+ PassengerVehicle [" << this->get_brand() << "]" << '\n';
     }
 

@@ -1,6 +1,5 @@
 #include "DumpTruck.h"
 #include <iostream>
-#include "Input.h"
 #include <format>
 
 // Получение объёма кузова
@@ -21,9 +20,9 @@ bool DumpTruck::change_field(VehicleField field)
     if (field != VehicleField::BodyVolume)
         return CargoVehicle::change_field(field);
 
-    std::cout << BODY_VOLUME_FIELD_NAME << ", м3 ";
-    auto value = input::read_positive(std::cin, BODY_VOLUME_FIELD_NAME);
-    if (std::cin)
+    std::cout << BODY_VOLUME_FIELD_NAME << ", м3: ";
+    double value = 0;
+    if (std::cin >> value)
         this->set_body_volume(value);
 
     return static_cast<bool>(std::cin);
@@ -42,9 +41,9 @@ std::istream& operator>>(std::istream& stream, DumpTruck& object)
     stream >> static_cast<CargoVehicle&>(object);
     if (!stream)
         return stream;
-    std::cout << BODY_VOLUME_FIELD_NAME << " (м3) ";
-    auto value = input::read_positive(stream, BODY_VOLUME_FIELD_NAME);
-    if (stream)
+    std::cout << BODY_VOLUME_FIELD_NAME << " (м3): ";
+    double value = 0;
+    if (stream >> value)
         object.set_body_volume(value);
 
     return stream;
