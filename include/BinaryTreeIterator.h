@@ -1,10 +1,7 @@
-#pragma once
-#include <generator>
+#ifndef SEM2LAB3_BINARY_TREE_ITERATOR_H
+#define SEM2LAB3_BINARY_TREE_ITERATOR_H
 
-template<typename T>
-class BinaryTree;
+// Обход входит в BinaryTree<T>.
+#include "BinaryTree.h"
 
-template<typename T>
-std::generator<const T&> iterate(const BinaryTree<T>& tree);          // Обход по порядку ключа
-
-#include "BinaryTreeIterator.tpp"
+#endif

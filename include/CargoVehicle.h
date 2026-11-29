@@ -1,5 +1,6 @@
 #pragma once
 #include "Vehicle.h"
+#include <iostream>
 
 #define CARGO_VEHICLE_TABLE_FORMAT "{:<8.8}  "
 
@@ -9,25 +10,25 @@ private:
     double payload = 0;  // Грузоподъёмность, т
 
 public:
-    CargoVehicle() : CargoVehicle(String("Без марки"), 2020, 1.0) {}
+    CargoVehicle() : CargoVehicle("NoBrand", 2020, 1.0) {}
     CargoVehicle(const String& brand, int year, double payload) : Vehicle(brand, year), payload(payload)
     {
-        std::cout << "+ CargoVehicle [" << this->get_brand() << "]" << '\n';
+        this->set_payload(this->payload);
+        std::clog << "+ CargoVehicle [" << this->get_brand() << "]" << '\n';
     }
 
     CargoVehicle(const CargoVehicle& other) : CargoVehicle(other.get_brand(), other.get_year(), other.get_payload()) {}
 
     ~CargoVehicle() override
     {
-        std::cout << "- CargoVehicle [" << this->get_brand() << "]" << '\n';
+        std::clog << "- CargoVehicle [" << this->get_brand() << "]" << '\n';
     }
 
     double get_payload() const;                                              // Получение грузоподъёмности
     void set_payload(double value);                                          // Изменение грузоподъёмности
 
-    void change_field(VehicleField field) override;                          // Изменение выбранного поля
-    CargoVehicle& print_read_info(std::istream& stream) override = 0;        // Ввод объекта с подсказкой
-    void print_header(std::ostream& stream) const override;                  // Вывод шапки таблицы
+    bool change_field(VehicleField field) override;                          // Изменение выбранного поля
+    void print_header(std::ostream& stream) const override = 0;                  // Вывод шапки таблицы
 
     bool operator==(const CargoVehicle& other) const;                        // Равенство всех полей
     bool operator!=(const CargoVehicle& other) const;                        // Неравенство полей

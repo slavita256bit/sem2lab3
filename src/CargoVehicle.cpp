@@ -1,4 +1,6 @@
 #include "CargoVehicle.h"
+#include <iostream>
+#include "Input.h"
 #include <format>
 
 // Получение грузоподъёмности
@@ -14,18 +16,17 @@ void CargoVehicle::set_payload(double value)
 }
 
 // Изменение выбранного поля
-void CargoVehicle::change_field(VehicleField field)
+bool CargoVehicle::change_field(VehicleField field)
 {
     if (field != VehicleField::Payload)
-    {
-        Vehicle::change_field(field);
-        return;
-    }
+        return Vehicle::change_field(field);
 
-    double value = 0;
-    std::cout << "Грузоподъёмность, т: ";
-    std::cin >> value;
-    this->set_payload(value);
+    std::cout << PAYLOAD_FIELD_NAME << ", т ";
+    auto value = input::read_positive(std::cin, PAYLOAD_FIELD_NAME);
+    if (std::cin)
+        this->set_payload(value);
+
+    return static_cast<bool>(std::cin);
 }
 
 // Вывод шапки таблицы
@@ -36,21 +37,15 @@ void CargoVehicle::print_header(std::ostream& stream) const
 }
 
 
-// Равенство всех полей
-bool CargoVehicle::operator==(const CargoVehicle& other) const
-{
-    return static_cast<const Vehicle&>(*this) == static_cast<const Vehicle&>(other) && this->payload == other.payload;
-}
-
-// Неравенство полей
-bool CargoVehicle::operator!=(const CargoVehicle& other) const
-{
-    return !(*this == other);
-}
-
 std::istream& operator>>(std::istream& stream, CargoVehicle& object)
 {
-    stream >> static_cast<Vehicle&>(object) >> object.payload;
+    stream >> static_cast<Vehicle&>(object);
+    if (!stream)
+        return stream;
+    std::cout << PAYLOAD_FIELD_NAME << " (т) ";
+    auto value = input::read_positive(stream, PAYLOAD_FIELD_NAME);
+    if (stream)
+        object.set_payload(value);
 
     return stream;
 }
@@ -62,4 +57,16 @@ std::ostream& operator<<(std::ostream& stream, const CargoVehicle& object)
     stream << std::format(CARGO_VEHICLE_TABLE_FORMAT, std::format("{:.1f}", object.get_payload()));
 
     return stream;
+}
+
+// Равенство всех полей
+bool CargoVehicle::operator==(const CargoVehicle& other) const
+{
+    return Vehicle::operator==(other) && this->payload == other.payload;
+}
+
+// Неравенство полей
+bool CargoVehicle::operator!=(const CargoVehicle& other) const
+{
+    return !(*this == other);
 }

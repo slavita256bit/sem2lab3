@@ -1,4 +1,6 @@
 #include "DumpTruck.h"
+#include <iostream>
+#include "Input.h"
 #include <format>
 
 // Получение объёма кузова
@@ -14,27 +16,17 @@ void DumpTruck::set_body_volume(double value)
 }
 
 // Изменение выбранного поля
-void DumpTruck::change_field(VehicleField field)
+bool DumpTruck::change_field(VehicleField field)
 {
     if (field != VehicleField::BodyVolume)
-    {
-        CargoVehicle::change_field(field);
-        return;
-    }
+        return CargoVehicle::change_field(field);
 
-    double value = 0;
-    std::cout << "Объём кузова, м3: ";
-    std::cin >> value;
-    this->set_body_volume(value);
-}
+    std::cout << BODY_VOLUME_FIELD_NAME << ", м3 ";
+    auto value = input::read_positive(std::cin, BODY_VOLUME_FIELD_NAME);
+    if (std::cin)
+        this->set_body_volume(value);
 
-// Ввод объекта с подсказкой
-DumpTruck& DumpTruck::print_read_info(std::istream& stream)
-{
-    std::cout << "Самосвал (марка, год, грузоподъёмность (т), объём кузова (м3)): ";
-    stream >> *this;
-
-    return *this;
+    return static_cast<bool>(std::cin);
 }
 
 // Вывод шапки таблицы
@@ -42,6 +34,28 @@ void DumpTruck::print_header(std::ostream& stream) const
 {
     CargoVehicle::print_header(stream);
     stream << std::format(DUMP_TRUCK_TABLE_FORMAT, "Кузов (м3)");
+}
+
+std::istream& operator>>(std::istream& stream, DumpTruck& object)
+{
+    std::cout << "Введите характеристики самосвала.\n";
+    stream >> static_cast<CargoVehicle&>(object);
+    if (!stream)
+        return stream;
+    std::cout << BODY_VOLUME_FIELD_NAME << " (м3) ";
+    auto value = input::read_positive(stream, BODY_VOLUME_FIELD_NAME);
+    if (stream)
+        object.set_body_volume(value);
+
+    return stream;
+}
+
+std::ostream& operator<<(std::ostream& stream, const DumpTruck& object)
+{
+    stream << static_cast<const CargoVehicle&>(object);
+    stream << std::format(DUMP_TRUCK_TABLE_FORMAT, std::format("{:.1f}", object.get_body_volume()));
+
+    return stream;
 }
 
 // Сравнение объёма кузова
@@ -59,7 +73,7 @@ bool DumpTruck::operator>(const DumpTruck& other) const
 // Сравнение объёма кузова
 bool DumpTruck::operator<=(const DumpTruck& other) const
 {
-    return !(other < *this);
+    return other >= *this;
 }
 
 // Сравнение объёма кузова
@@ -71,26 +85,11 @@ bool DumpTruck::operator>=(const DumpTruck& other) const
 // Равенство всех полей
 bool DumpTruck::operator==(const DumpTruck& other) const
 {
-    return static_cast<const CargoVehicle&>(*this) == static_cast<const CargoVehicle&>(other) && this->body_volume == other.body_volume;
+    return CargoVehicle::operator==(other) && this->body_volume == other.body_volume;
 }
 
 // Неравенство полей
 bool DumpTruck::operator!=(const DumpTruck& other) const
 {
     return !(*this == other);
-}
-
-std::istream& operator>>(std::istream& stream, DumpTruck& object)
-{
-    stream >> static_cast<CargoVehicle&>(object) >> object.body_volume;
-
-    return stream;
-}
-
-std::ostream& operator<<(std::ostream& stream, const DumpTruck& object)
-{
-    stream << static_cast<const CargoVehicle&>(object);
-    stream << std::format(DUMP_TRUCK_TABLE_FORMAT, std::format("{:.1f}", object.get_body_volume()));
-
-    return stream;
 }

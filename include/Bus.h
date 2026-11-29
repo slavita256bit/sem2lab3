@@ -1,33 +1,35 @@
 #pragma once
 #include "PassengerVehicle.h"
+#include <iostream>
 
-#define BUS_TABLE_FORMAT "{:<7.7}  "
+#define MAX_ROUTE 10000
+#define BUS_TABLE_FORMAT "{:<7}  "
 
 class Bus : virtual public PassengerVehicle
 {
 private:
-    int route = 0;                                                                                  // Номер маршрута
+    int route = 0;    // Номер маршрута
 
 public:
-    Bus() : Bus(String("Без марки"), 2020, 1, 1) {}
+    Bus() : Bus("NoBrand", 2020, 1, 1) {}
     Bus(const String& brand, int year, int seats, int route)
         : PassengerVehicle(brand, year, seats), route(route)
     {
-        std::cout << "+ Bus [" << this->get_brand() << "]" << '\n';
+        this->set_route(this->route);
+        std::clog << "+ Bus [" << this->get_brand() << "]" << '\n';
     }
 
     Bus(const Bus& other) : Bus(other.get_brand(), other.get_year(), other.get_seats(), other.get_route()) {}
 
     ~Bus() override
     {
-        std::cout << "- Bus [" << this->get_brand() << "]" << '\n';
+        std::clog << "- Bus [" << this->get_brand() << "]" << '\n';
     }
 
     int get_route() const;                                          // Получение номера маршрута
     void set_route(int value);                                      // Изменение номера маршрута
 
-    void change_field(VehicleField field) override;                 // Изменение выбранного поля
-    Bus& print_read_info(std::istream& stream) override;            // Ввод объекта с подсказкой
+    bool change_field(VehicleField field) override;                 // Изменение выбранного поля
     void print_header(std::ostream& stream) const override;         // Вывод шапки таблицы
 
     bool operator<(const Bus& other) const;

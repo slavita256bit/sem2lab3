@@ -8,9 +8,17 @@
 с отдельной шапкой, выбор изменяемого параметра. Все методы вызываются.
 */
 #include "String.h"
+#include <iostream>
 #include <format>
 
 #define VEHICLE_TABLE_FORMAT "{:<18.18}  {:<4}  "
+#define BRAND_FIELD_NAME "марка"
+#define YEAR_FIELD_NAME "год"
+#define PAYLOAD_FIELD_NAME "грузоподъёмность"
+#define BODY_VOLUME_FIELD_NAME "объём кузова"
+#define SEATS_FIELD_NAME "число мест"
+#define ROUTE_FIELD_NAME "маршрут"
+#define BATTERY_CAPACITY_FIELD_NAME "ёмкость аккумулятора"
 
 enum class VehicleField
 {
@@ -30,17 +38,19 @@ private:
     int year = 0;   // Год выпуска
 
 public:
-    Vehicle() : Vehicle(String("Без марки"), 2020) {}
+    Vehicle() : Vehicle("NoBrand", 2020) {}
     Vehicle(const String& brand, int year) : brand(brand), year(year)
     {
-        std::cout << "+ Vehicle [" << this->get_brand() << "]" << '\n';
+        this->set_brand(this->brand);
+        this->set_year(this->year);
+        std::clog << "+ Vehicle [" << this->get_brand() << "]" << '\n';
     }
 
     Vehicle(const Vehicle& other) : Vehicle(other.get_brand(), other.get_year()) {}
 
     virtual ~Vehicle()
     {
-        std::cout << "- Vehicle [" << this->get_brand() << "]" << '\n';
+        std::clog << "- Vehicle [" << this->get_brand() << "]" << '\n';
     }
 
     const String& get_brand() const;                                                                // Получение марки
@@ -49,9 +59,8 @@ public:
     int get_year() const;                                                                           // Получение года выпуска
     void set_year(int value);                                                                       // Изменение года выпуска
 
-    virtual void change_field(VehicleField field);                                                  // Изменение выбранного поля
-    virtual Vehicle& print_read_info(std::istream& stream) = 0;                                     // Ввод объекта с подсказкой
-    virtual void print_header(std::ostream& stream) const;                                          // Вывод шапки таблицы
+    virtual bool change_field(VehicleField field);                                                  // Изменение выбранного поля
+    virtual void print_header(std::ostream& stream) const = 0;                                          // Вывод шапки таблицы
 
     bool operator<(const Vehicle& other) const;                                                     // Сравнение года выпуска
     bool operator>(const Vehicle& other) const;                                                     // Сравнение года выпуска

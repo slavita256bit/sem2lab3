@@ -1,18 +1,7 @@
-#pragma once
-#include <ranges>
+#ifndef SEM2LAB3_BINARY_TREE_ITERATOR_TPP
+#define SEM2LAB3_BINARY_TREE_ITERATOR_TPP
 
-// Обход по порядку ключа
-template<typename T>
-std::generator<const T&> iterate(const BinaryTree<T>& tree)
-{
-    if (tree.empty())
-        co_return;
+// Обход входит в BinaryTree<T>.
+#include "BinaryTree.h"
 
-    if (tree.left)
-        co_yield std::ranges::elements_of(iterate(*tree.left));
-
-    co_yield *tree.value;
-
-    if (tree.right)
-        co_yield std::ranges::elements_of(iterate(*tree.right));
-}
+#endif
