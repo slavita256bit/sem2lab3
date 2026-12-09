@@ -164,40 +164,18 @@ void BinaryTree<T>::print_header(std::ostream& stream) const
 
 // Рекурсивный вывод строк по порядку ключа
 template<typename T>
-template<typename Predicate>
-void BinaryTree<T>::print_rows(std::ostream& stream, int& number, const Predicate& matches, bool& header_printed) const
+void BinaryTree<T>::print_rows(std::ostream& stream, int& number) const
 {
     if (empty())
         return;
 
     if (left)
-        left->print_rows(stream, number, matches, header_printed);
+        left->print_rows(stream, number);
 
-    if (matches(static_cast<const T&>(*value)))
-    {
-        if (!header_printed)
-        {
-            print_header(stream);
-            header_printed = true;
-        }
-        stream << std::format("{:<3}  ", number) << *value << '\n';
-    }
-    number++;
+    stream << std::format("{:<3}  ", number++) << *value << '\n';
 
     if (right)
-        right->print_rows(stream, number, matches, header_printed);
-}
-
-// Вывод результатов поиска
-template<typename T>
-template<typename Predicate>
-void BinaryTree<T>::print_filtered(std::ostream& stream, const Predicate& matches) const
-{
-    int number = 0;
-    bool header_printed = false;
-    print_rows(stream, number, matches, header_printed);
-    if (!header_printed)
-        stream << "Совпадений нет.\n";
+        right->print_rows(stream, number);
 }
 
 // Вывод строк таблицы класса
@@ -211,8 +189,7 @@ std::ostream& operator<<(std::ostream& stream, const BinaryTree<T>& tree)
     }
 
     int number = 0;
-    bool header_printed = true;
-    tree.print_rows(stream, number, [](const T&) { return true; }, header_printed);
+    tree.print_rows(stream, number);
 
     return stream;
 }

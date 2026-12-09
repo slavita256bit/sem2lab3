@@ -29,8 +29,7 @@ private:
     BinaryTree* find_smallest();                                 // Поиск наименьшего узла
     BinaryTree*& get_target_child(const T& object);              // Выбор ветви по ключу
     const T* find_by_index(int& number) const;                                                      // Поиск объекта по номеру строки
-    template<typename Predicate>
-    void print_rows(std::ostream& stream, int& number, const Predicate& matches, bool& header_printed) const;  // Вывод подходящих строк
+    void print_rows(std::ostream& stream, int& number) const;                                      // Вывод строк таблицы
     BinaryTree* insertion_node(const T& object);                 // Поиск места для вставки
 
 public:
@@ -54,9 +53,6 @@ public:
     BinaryTree* find(const T& object);                   // Поиск объекта по всем полям
     void clear();                                        // Удаление объектов и поддеревьев
     void print_header(std::ostream& stream) const;       // Вывод шапки таблицы
-
-    template<typename Predicate>
-    void print_filtered(std::ostream& stream, const Predicate& matches) const;                       // Вывод результатов поиска
 
     friend std::ostream& operator<< <T>(std::ostream& stream, const BinaryTree& tree); // Вывод таблицы класса
 };
