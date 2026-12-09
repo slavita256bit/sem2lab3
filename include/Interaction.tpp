@@ -1,8 +1,10 @@
 #pragma once
 #include "Vehicle.h"
+#include "Filter.h"
 #include "Input.h"
 #include "InputError.h"
 #include "ContainerError.h"
+#include <iterator>
 
 // Выполнение действия меню
 template<typename T>
@@ -11,6 +13,12 @@ void Interaction<T>::run(int action)
     if (action == 1)
     {
         this->print_table();
+        return;
+    }
+
+    if (action == 5)
+    {
+        this->filter_objects();
         return;
     }
 
@@ -88,6 +96,57 @@ void Interaction<T>::remove_object(int number)
 {
     T object = this->tree[number];
     this->tree.find(object)->remove();
+}
+
+// Поиск по выбранному фильтру
+template<typename T>
+void Interaction<T>::filter_objects() const
+{
+    if (this->tree.empty())
+    {
+        std::cout << "Нет объектов для поиска.\n";
+        return;
+    }
+
+    String brand;
+    int year = 0;
+    const Filter filters[] =
+    {
+        {BRAND_FIELD_NAME, [&brand](const Vehicle& object) { return object.get_brand() == brand; }},
+        {YEAR_FIELD_NAME, [&year](const Vehicle& object) { return object.get_year() == year; }}
+    };
+
+    int count = static_cast<int>(std::size(filters));
+    for (int i = 0; i < count; i++)
+        std::cout << i + 1 << " - " << filters[i].get_name() << '\n';
+    std::cout << "0 - отменить поиск\n";
+    std::cout << "Фильтр ";
+    int choice = input::read_int(std::cin, 0, count, "фильтр");
+    if (choice == 0)
+        return;
+
+    const Filter& filter = filters[choice - 1];
+    std::cout << filter.get_name() << ' ';
+    if (choice == 1)
+        brand = input::read_brand(std::cin);
+    else
+        year = input::read_int(std::cin, MIN_YEAR, CURRENT_YEAR, YEAR_FIELD_NAME);
+
+    bool found = false;
+    int number = 0;
+    for (const T& object : iterate(this->tree))
+    {
+        if (filter(object))
+        {
+            if (!found)
+                this->tree.print_header(std::cout);
+            std::cout << std::format("{:<3}  ", number) << object << '\n';
+            found = true;
+        }
+        number++;
+    }
+    if (!found)
+        std::cout << "Совпадений нет.\n";
 }
 
 // Выбор и ввод поля

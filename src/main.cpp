@@ -67,9 +67,10 @@ int main()
             std::cout << "2 - добавить объект\n";
             std::cout << "3 - изменить объект\n";
             std::cout << "4 - удалить объект\n";
+            std::cout << "5 - найти объекты\n";
             std::cout << "0 - завершить программу\n";
             std::cout << "Действие ";
-            int action = input::read_int(std::cin, 0, 4, "действие");
+            int action = input::read_int(std::cin, 0, 5, "действие");
             if (action == 0)
                 break;
 

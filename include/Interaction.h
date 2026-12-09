@@ -12,6 +12,7 @@ private:
     void add_object();                                            // Ввод и добавление объекта
     void edit_object(int number);                                 // Изменение объекта
     void remove_object(int number);                               // Удаление объекта
+    void filter_objects() const;                                                                    // Поиск по выбранному фильтру
     static void edit_field(T& object);                            // Выбор и ввод поля
 
 public:
