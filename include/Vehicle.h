@@ -36,6 +36,9 @@ private:
     String brand;   // Марка
     int year = 0;   // Год выпуска
 
+protected:
+    void read_fields(std::istream& stream);                                                          // Ввод полей с подсказками
+
 public:
     Vehicle() : Vehicle("NoBrand", 2020) {}
     Vehicle(const String& brand, int year) : brand(brand), year(year)
@@ -61,6 +64,7 @@ public:
     virtual void change_field(VehicleField field);                                                  // Изменение выбранного поля
     virtual Vehicle& print_read_info(std::istream& stream) = 0;                                     // Ввод объекта с подсказкой
     virtual void print_header(std::ostream& stream) const;                                          // Вывод шапки таблицы
+    virtual void print_row(std::ostream& stream) const;                                              // Вывод полей таблицы
 
     bool operator<(const Vehicle& other) const;                                                     // Сравнение года выпуска
     bool operator>(const Vehicle& other) const;                                                     // Сравнение года выпуска

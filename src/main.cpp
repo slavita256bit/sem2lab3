@@ -2,9 +2,12 @@
 #include "Bus.h"
 #include "Trolleybus.h"
 #include "Interaction.h"
+#include "Fleet.h"
+#include "ErrorFile.h"
 #include <sstream>
 
-#define ADD_DEFAULTS
+#define TEXT_FILE_PATH "transport.txt"
+#define BINARY_FILE_PATH "transport.bin"
 // #define DEMONSTRATE_ERRORS
 
 int main()
@@ -45,20 +48,31 @@ int main()
         std::cout << "Ошибка " << error.get_code() << ": " << error.get_message() << ".\n";
     }
 #else
-    BinaryTree<DumpTruck> dump_trucks;
-    BinaryTree<Bus> buses;
-    BinaryTree<Trolleybus> trolleybuses;
+    Fleet fleet;
 
     try
     {
-#ifdef ADD_DEFAULTS
-        dump_trucks.add(DumpTruck("BelAZ", 2022, 40.0, 25.0));
-        dump_trucks.add(DumpTruck("Caterpillar", 2023, 50.0, 30.0));
-        buses.add(Bus("FlixBus", 2024, 30, 15));
-        buses.add(Bus("Neman", 2025, 45, 7));
-        trolleybuses.add(Trolleybus("Gomselmash", 2025, 40, 80.0));
-        trolleybuses.add(Trolleybus("Transformer", 2024, 35, 60.5));
-#endif
+        while (true)
+        {
+            std::cout << "0 - ввод с клавиатуры\n";
+            std::cout << "1 - загрузить текстовый файл\n";
+            std::cout << "2 - загрузить бинарный файл\n";
+            int source = input::read_int(std::cin, 0, 2, "источник");
+            if (source == 0)
+                break;
+
+            auto format = static_cast<FileFormat>(source);
+            try
+            {
+                String path = input::read_path(std::cin, format == FileFormat::Text ? TEXT_FILE_PATH : BINARY_FILE_PATH);
+                fleet.load(format, path);
+                break;
+            }
+            catch (const ErrorFile& error)
+            {
+                std::cout << "Ошибка " << error.get_code() << ": " << error.get_message() << ".\n";
+            }
+        }
 
         while (true)
         {
@@ -67,12 +81,34 @@ int main()
             std::cout << "2 - добавить объект\n";
             std::cout << "3 - изменить объект\n";
             std::cout << "4 - удалить объект\n";
-            std::cout << "5 - найти объекты\n";
             std::cout << "0 - завершить программу\n";
             std::cout << "Действие ";
-            int action = input::read_int(std::cin, 0, 5, "действие");
+            int action = input::read_int(std::cin, 0, 4, "действие");
             if (action == 0)
-                break;
+            {
+                std::cout << "0 - выйти без сохранения\n";
+                std::cout << "1 - сохранить в текстовый файл\n";
+                std::cout << "2 - сохранить в бинарный файл\n";
+                std::cout << "3 - вернуться в меню\n";
+                int target = input::read_int(std::cin, 0, 3, "сохранение");
+                if (target == 0)
+                    break;
+                if (target == 3)
+                    continue;
+
+                auto format = static_cast<FileFormat>(target);
+                try
+                {
+                    String path = input::read_path(std::cin, format == FileFormat::Text ? TEXT_FILE_PATH : BINARY_FILE_PATH);
+                    fleet.save(format, path);
+                    break;
+                }
+                catch (const ErrorFile& error)
+                {
+                    std::cout << "Ошибка " << error.get_code() << ": " << error.get_message() << ".\n";
+                }
+                continue;
+            }
 
             std::cout << '\n';
             std::cout << "1 - самосвал (DumpTruck)\n";
@@ -85,9 +121,9 @@ int main()
             {
                 switch (type)
                 {
-                case 1: Interaction(dump_trucks).run(action); break;
-                case 2: Interaction(buses).run(action); break;
-                case 3: Interaction(trolleybuses).run(action); break;
+                case 1: Interaction(fleet.get_dump_trucks()).run(action); break;
+                case 2: Interaction(fleet.get_buses()).run(action); break;
+                case 3: Interaction(fleet.get_trolleybuses()).run(action); break;
                 default: throw InputError(ErrorCode::ValueOutOfRange, "Неизвестный класс транспорта", "класс");
                 }
             }

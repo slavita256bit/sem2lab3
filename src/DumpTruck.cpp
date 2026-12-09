@@ -32,7 +32,9 @@ void DumpTruck::change_field(VehicleField field)
 DumpTruck& DumpTruck::print_read_info(std::istream& stream)
 {
     std::cout << "Самосвал. Вводите по одному полю на строку.\n";
-    stream >> *this;
+    CargoVehicle::read_fields(stream);
+    std::cout << BODY_VOLUME_FIELD_NAME << " (м3) ";
+    this->set_body_volume(input::read_positive(stream, BODY_VOLUME_FIELD_NAME));
 
     return *this;
 }
@@ -44,21 +46,27 @@ void DumpTruck::print_header(std::ostream& stream) const
     stream << std::format(DUMP_TRUCK_TABLE_FORMAT, "Кузов (м3)");
 }
 
+// Чтение текстовой записи
 std::istream& operator>>(std::istream& stream, DumpTruck& object)
 {
-    stream >> static_cast<CargoVehicle&>(object);
-    std::cout << BODY_VOLUME_FIELD_NAME << " (м3) ";
-    object.set_body_volume(input::read_positive(stream, BODY_VOLUME_FIELD_NAME));
+    double value = 0;
+    if (stream >> static_cast<CargoVehicle&>(object) >> value)
+        object.set_body_volume(value);
 
     return stream;
 }
 
+// Вывод полей таблицы
+void DumpTruck::print_row(std::ostream& stream) const
+{
+    CargoVehicle::print_row(stream);
+    stream << std::format(DUMP_TRUCK_TABLE_FORMAT, std::format("{:.1f}", this->get_body_volume()));
+}
+
+// Запись полей в текстовом формате
 std::ostream& operator<<(std::ostream& stream, const DumpTruck& object)
 {
-    stream << static_cast<const CargoVehicle&>(object);
-    stream << std::format(DUMP_TRUCK_TABLE_FORMAT, std::format("{:.1f}", object.get_body_volume()));
-
-    return stream;
+    return stream << static_cast<const CargoVehicle&>(object) << ' ' << std::format("{}", object.get_body_volume());
 }
 
 // Сравнение объёма кузова

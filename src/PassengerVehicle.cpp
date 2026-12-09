@@ -35,21 +35,35 @@ void PassengerVehicle::print_header(std::ostream& stream) const
     stream << std::format(PASSENGER_VEHICLE_TABLE_FORMAT, "Мест");
 }
 
+// Ввод полей с подсказками
+void PassengerVehicle::read_fields(std::istream& stream)
+{
+    Vehicle::read_fields(stream);
+    std::cout << SEATS_FIELD_NAME << ' ';
+    this->set_seats(input::read_int(stream, 1, MAX_SEATS, SEATS_FIELD_NAME));
+}
+
+// Чтение текстовой записи
 std::istream& operator>>(std::istream& stream, PassengerVehicle& object)
 {
-    stream >> static_cast<Vehicle&>(object);
-    std::cout << SEATS_FIELD_NAME << ' ';
-    object.set_seats(input::read_int(stream, 1, MAX_SEATS, SEATS_FIELD_NAME));
+    int value = 0;
+    if (stream >> static_cast<Vehicle&>(object) >> value)
+        object.set_seats(value);
 
     return stream;
 }
 
+// Вывод полей таблицы
+void PassengerVehicle::print_row(std::ostream& stream) const
+{
+    Vehicle::print_row(stream);
+    stream << std::format(PASSENGER_VEHICLE_TABLE_FORMAT, this->get_seats());
+}
+
+// Запись полей в текстовом формате
 std::ostream& operator<<(std::ostream& stream, const PassengerVehicle& object)
 {
-    stream << static_cast<const Vehicle&>(object);
-    stream << std::format(PASSENGER_VEHICLE_TABLE_FORMAT, object.get_seats());
-
-    return stream;
+    return stream << static_cast<const Vehicle&>(object) << ' ' << object.get_seats();
 }
 
 // Равенство всех полей

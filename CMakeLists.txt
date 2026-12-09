@@ -10,8 +10,9 @@ add_executable(sem2lab3
     src/Error.cpp
     src/InputError.cpp
     src/ContainerError.cpp
+    src/File.cpp
+    src/Fleet.cpp
     src/Input.cpp
-    src/Filter.cpp
     src/String.cpp
     src/Vehicle.cpp
     src/CargoVehicle.cpp

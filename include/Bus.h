@@ -31,6 +31,7 @@ public:
     void change_field(VehicleField field) override;                 // Изменение выбранного поля
     Bus& print_read_info(std::istream& stream) override;            // Ввод объекта с подсказкой
     void print_header(std::ostream& stream) const override;         // Вывод шапки таблицы
+    void print_row(std::ostream& stream) const override;                                             // Вывод полей таблицы
 
     bool operator<(const Bus& other) const;
     bool operator>(const Bus& other) const;

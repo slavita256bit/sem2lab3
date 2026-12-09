@@ -26,12 +26,13 @@ private:
     static bool has_child(const BinaryTree* child);              // Проверка непустого потомка
 
     T* extract();                                                // Извлечение объекта текущего узла
-    void swap(BinaryTree& other) noexcept;                       // Поменять два поддерева местами
     BinaryTree* find_smallest();                                 // Поиск наименьшего узла
     BinaryTree*& get_target_child(const T& object);                                                  // Выбор ветви по ключу
     BinaryTree* insertion_node(const T& object);                 // Поиск места для вставки
 
 public:
+    void swap(BinaryTree& other) noexcept;                       // Поменять два поддерева местами
+
     BinaryTree() = default;                               // Создание пустого дерева
     explicit BinaryTree(T* object) : value(object) {}     // Создание дерева с одним объектом
 

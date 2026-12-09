@@ -9,6 +9,9 @@ class PassengerVehicle : public Vehicle
 private:
     int seats = 0;  // Количество мест
 
+protected:
+    void read_fields(std::istream& stream);                                                          // Ввод полей с подсказками
+
 public:
     PassengerVehicle() : PassengerVehicle("NoBrand", 2020, 1) {}
     PassengerVehicle(const String& brand, int year, int seats)
@@ -31,6 +34,7 @@ public:
     void change_field(VehicleField field) override;                             // Изменение выбранного поля
     PassengerVehicle& print_read_info(std::istream& stream) override = 0;       // Ввод объекта с подсказкой
     void print_header(std::ostream& stream) const override;                     // Вывод шапки таблицы
+    void print_row(std::ostream& stream) const override;                                             // Вывод полей таблицы
 
     bool operator==(const PassengerVehicle& other) const;                       // Равенство всех полей
     bool operator!=(const PassengerVehicle& other) const;                       // Неравенство полей

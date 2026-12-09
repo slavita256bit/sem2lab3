@@ -52,21 +52,39 @@ void Vehicle::print_header(std::ostream& stream) const
     stream << std::format(VEHICLE_TABLE_FORMAT, "Марка", "Год");
 }
 
-std::istream& operator>>(std::istream& stream, Vehicle& object)
+// Ввод полей с подсказками
+void Vehicle::read_fields(std::istream& stream)
 {
     std::cout << BRAND_FIELD_NAME << ' ';
-    object.set_brand(input::read_brand(stream));
+    this->set_brand(input::read_brand(stream));
     std::cout << YEAR_FIELD_NAME << " выпуска ";
-    object.set_year(input::read_int(stream, MIN_YEAR, CURRENT_YEAR, YEAR_FIELD_NAME));
+    this->set_year(input::read_int(stream, MIN_YEAR, CURRENT_YEAR, YEAR_FIELD_NAME));
+}
+
+// Чтение текстовой записи
+std::istream& operator>>(std::istream& stream, Vehicle& object)
+{
+    String brand;
+    int year = 0;
+    if (stream >> brand >> year)
+    {
+        object.set_brand(brand);
+        object.set_year(year);
+    }
 
     return stream;
 }
 
+// Вывод полей таблицы
+void Vehicle::print_row(std::ostream& stream) const
+{
+    stream << std::format(VEHICLE_TABLE_FORMAT, this->get_brand(), this->get_year());
+}
+
+// Запись полей в текстовом формате
 std::ostream& operator<<(std::ostream& stream, const Vehicle& object)
 {
-    stream << std::format(VEHICLE_TABLE_FORMAT, object.get_brand(), object.get_year());
-
-    return stream;
+    return stream << object.get_brand() << ' ' << object.get_year();
 }
 
 // Сравнение года выпуска

@@ -36,22 +36,36 @@ void CargoVehicle::print_header(std::ostream& stream) const
 }
 
 
+// Ввод полей с подсказками
+void CargoVehicle::read_fields(std::istream& stream)
+{
+    Vehicle::read_fields(stream);
+    std::cout << PAYLOAD_FIELD_NAME << " (т) ";
+    this->set_payload(input::read_positive(stream, PAYLOAD_FIELD_NAME));
+}
+
+// Чтение текстовой записи
 std::istream& operator>>(std::istream& stream, CargoVehicle& object)
 {
-    stream >> static_cast<Vehicle&>(object);
-    std::cout << PAYLOAD_FIELD_NAME << " (т) ";
-    object.set_payload(input::read_positive(stream, PAYLOAD_FIELD_NAME));
+    double value = 0;
+    if (stream >> static_cast<Vehicle&>(object) >> value)
+        object.set_payload(value);
 
     return stream;
 }
 
 
+// Вывод полей таблицы
+void CargoVehicle::print_row(std::ostream& stream) const
+{
+    Vehicle::print_row(stream);
+    stream << std::format(CARGO_VEHICLE_TABLE_FORMAT, std::format("{:.1f}", this->get_payload()));
+}
+
+// Запись полей в текстовом формате
 std::ostream& operator<<(std::ostream& stream, const CargoVehicle& object)
 {
-    stream << static_cast<const Vehicle&>(object);
-    stream << std::format(CARGO_VEHICLE_TABLE_FORMAT, std::format("{:.1f}", object.get_payload()));
-
-    return stream;
+    return stream << static_cast<const Vehicle&>(object) << ' ' << std::format("{}", object.get_payload());
 }
 
 // Равенство всех полей

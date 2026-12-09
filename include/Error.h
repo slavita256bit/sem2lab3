@@ -8,7 +8,8 @@ enum class ErrorCode
 {
     InvalidNumber = 1, NumberOverflow, TrailingCharacters, ValueOutOfRange,
     InvalidBrand, TextTooLong, EndOfInput, StreamFailure, InvalidField,
-    InvalidIndex = 201, NullObject, ObjectNotFound
+    InvalidIndex = 201, NullObject, ObjectNotFound,
+    FileOpen = 301, FileRead, FileWrite
 };
 
 class Error

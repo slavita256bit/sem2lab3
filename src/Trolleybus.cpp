@@ -38,7 +38,9 @@ void Trolleybus::change_field(VehicleField field)
 Trolleybus& Trolleybus::print_read_info(std::istream& stream)
 {
     std::cout << "Троллейбус. Вводите по одному полю на строку.\n";
-    stream >> *this;
+    PassengerVehicle::read_fields(stream);
+    std::cout << BATTERY_CAPACITY_FIELD_NAME << " (кВт·ч) ";
+    this->read_battery_capacity(stream);
 
     return *this;
 }
@@ -50,21 +52,27 @@ void Trolleybus::print_header(std::ostream& stream) const
     stream << std::format(TROLLEYBUS_TABLE_FORMAT, "АКБ (кВт·ч)");
 }
 
+// Чтение текстовой записи
 std::istream& operator>>(std::istream& stream, Trolleybus& object)
 {
-    stream >> static_cast<PassengerVehicle&>(object);
-    std::cout << BATTERY_CAPACITY_FIELD_NAME << " (кВт·ч) ";
-    object.read_battery_capacity(stream);
+    double value = 0;
+    if (stream >> static_cast<PassengerVehicle&>(object) >> value)
+        object.set_battery_capacity(value);
 
     return stream;
 }
 
+// Вывод полей таблицы
+void Trolleybus::print_row(std::ostream& stream) const
+{
+    PassengerVehicle::print_row(stream);
+    stream << std::format(TROLLEYBUS_TABLE_FORMAT, std::format("{:.1f}", this->get_battery_capacity()));
+}
+
+// Запись полей в текстовом формате
 std::ostream& operator<<(std::ostream& stream, const Trolleybus& object)
 {
-    stream << static_cast<const PassengerVehicle&>(object);
-    stream << std::format(TROLLEYBUS_TABLE_FORMAT, std::format("{:.1f}", object.get_battery_capacity()));
-
-    return stream;
+    return stream << static_cast<const PassengerVehicle&>(object) << ' ' << std::format("{}", object.get_battery_capacity());
 }
 
 // Сравнение ёмкости аккумулятора

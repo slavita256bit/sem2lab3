@@ -45,6 +45,24 @@ namespace input
         std::cout << "Повторите ввод ";
     }
 
+    // Ввод пути с возможностью принять предложенный
+    String read_path(std::istream& stream, const String& default_path)
+    {
+        while (true)
+        {
+            std::cout << "Путь (" << default_path << "): ";
+            try
+            {
+                String path = read_line(stream, "путь");
+                return path.get_length() == 0 ? default_path : path;
+            }
+            catch (const InputError& error)
+            {
+                retry_input(error);
+            }
+        }
+    }
+
     // Проверка результата преобразования числа
     static void check_conversion(const std::from_chars_result& result, const char* end, const String& field)
     {

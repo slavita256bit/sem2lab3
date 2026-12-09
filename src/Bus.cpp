@@ -32,7 +32,9 @@ void Bus::change_field(VehicleField field)
 Bus& Bus::print_read_info(std::istream& stream)
 {
     std::cout << "Автобус. Вводите по одному полю на строку.\n";
-    stream >> *this;
+    PassengerVehicle::read_fields(stream);
+    std::cout << ROUTE_FIELD_NAME << ' ';
+    this->set_route(input::read_int(stream, 1, MAX_ROUTE, ROUTE_FIELD_NAME));
 
     return *this;
 }
@@ -44,21 +46,27 @@ void Bus::print_header(std::ostream& stream) const
     stream << std::format(BUS_TABLE_FORMAT, "Маршрут");
 }
 
+// Чтение текстовой записи
 std::istream& operator>>(std::istream& stream, Bus& object)
 {
-    stream >> static_cast<PassengerVehicle&>(object);
-    std::cout << ROUTE_FIELD_NAME << ' ';
-    object.set_route(input::read_int(stream, 1, MAX_ROUTE, ROUTE_FIELD_NAME));
+    int value = 0;
+    if (stream >> static_cast<PassengerVehicle&>(object) >> value)
+        object.set_route(value);
 
     return stream;
 }
 
+// Вывод полей таблицы
+void Bus::print_row(std::ostream& stream) const
+{
+    PassengerVehicle::print_row(stream);
+    stream << std::format(BUS_TABLE_FORMAT, this->get_route());
+}
+
+// Запись полей в текстовом формате
 std::ostream& operator<<(std::ostream& stream, const Bus& object)
 {
-    stream << static_cast<const PassengerVehicle&>(object);
-    stream << std::format(BUS_TABLE_FORMAT, object.get_route());
-
-    return stream;
+    return stream << static_cast<const PassengerVehicle&>(object) << ' ' << object.get_route();
 }
 
 // Сравнение номера маршрута

@@ -101,7 +101,7 @@ bool BinaryTree<T>::remove()
     return true;
 }
 
-// Поменять два поддерева местами
+// Поменять два дерева местами
 template<typename T>
 void BinaryTree<T>::swap(BinaryTree& other) noexcept
 {
@@ -162,7 +162,11 @@ std::ostream& operator<<(std::ostream& stream, const BinaryTree<T>& tree)
     }
 
     for (auto [index, object] : std::views::enumerate(iterate(tree)))
-        stream << std::format("{:<3}  ", index) << object << '\n';
+    {
+        stream << std::format("{:<3}  ", index);
+        object.print_row(stream);
+        stream << '\n';
+    }
 
     return stream;
 }
