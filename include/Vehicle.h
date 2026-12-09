@@ -58,7 +58,7 @@ public:
     void set_year(int value);                                                                       // Изменение года выпуска
 
     virtual bool change_field(VehicleField field);                                                  // Изменение выбранного поля
-    virtual void print_header(std::ostream& stream) const = 0;                                          // Вывод шапки таблицы
+    virtual void print_header(std::ostream& stream) const = 0;                                      // Вывод шапки таблицы
 
     bool operator<(const Vehicle& other) const;                                                     // Сравнение года выпуска
     bool operator>(const Vehicle& other) const;                                                     // Сравнение года выпуска
