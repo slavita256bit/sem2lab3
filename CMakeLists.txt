@@ -13,6 +13,7 @@ add_executable(sem2lab3
     src/File.cpp
     src/Fleet.cpp
     src/Input.cpp
+    src/Interaction.cpp
     src/String.cpp
     src/Vehicle.cpp
     src/CargoVehicle.cpp

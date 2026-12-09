@@ -6,8 +6,19 @@
 
 // Выполнение действия меню
 template<typename T>
-void Interaction<T>::run(int action)
+void Interaction<T>::run()
 {
+    std::cout << '\n';
+    std::cout << "1 - выбрать таблицу класса\n";
+    std::cout << "2 - добавить объект\n";
+    std::cout << "3 - изменить объект\n";
+    std::cout << "4 - удалить объект\n";
+    std::cout << "0 - вернуться к выбору класса\n";
+    std::cout << "Действие ";
+    int action = input::read_int(std::cin, 0, 4, "действие");
+    if (action == 0)
+        return;
+
     if (action == 1)
     {
         this->print_table();

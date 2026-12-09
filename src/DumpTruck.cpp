@@ -50,7 +50,8 @@ void DumpTruck::print_header(std::ostream& stream) const
 std::istream& operator>>(std::istream& stream, DumpTruck& object)
 {
     double value = 0;
-    if (stream >> static_cast<CargoVehicle&>(object) >> value)
+    stream >> static_cast<CargoVehicle&>(object) >> value;
+    if (!stream.fail())
         object.set_body_volume(value);
 
     return stream;

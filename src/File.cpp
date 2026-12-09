@@ -11,6 +11,6 @@ void File::finish_read()
 void File::finish_write()
 {
     this->stream.close();
-    if (!this->stream)
+    if (this->stream.fail())
         throw ErrorFile(ErrorCode::FileWrite, "Не удалось записать файл");
 }

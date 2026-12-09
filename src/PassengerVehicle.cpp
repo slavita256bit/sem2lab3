@@ -47,7 +47,8 @@ void PassengerVehicle::read_fields(std::istream& stream)
 std::istream& operator>>(std::istream& stream, PassengerVehicle& object)
 {
     int value = 0;
-    if (stream >> static_cast<Vehicle&>(object) >> value)
+    stream >> static_cast<Vehicle&>(object) >> value;
+    if (!stream.fail())
         object.set_seats(value);
 
     return stream;

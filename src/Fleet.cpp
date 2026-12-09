@@ -24,7 +24,7 @@ static std::ostream& write_number(std::ostream& stream, T value)
 static std::istream& read_record(std::istream& stream, Vehicle& object)
 {
     int length = 0;
-    if (!read_number(stream, length))
+    if (read_number(stream, length).fail())
         return stream;
     if (length < 1 || length > MAX_LENGTH)
     {
@@ -34,7 +34,7 @@ static std::istream& read_record(std::istream& stream, Vehicle& object)
 
     String brand(length);
     int year = 0;
-    if (stream.read(brand.begin(), length) && read_number(stream, year))
+    if (!stream.read(brand.begin(), length).fail() && !read_number(stream, year).fail())
     {
         object.set_brand(brand);
         object.set_year(year);
@@ -55,7 +55,7 @@ static std::ostream& write_record(std::ostream& stream, const Vehicle& object)
 static std::istream& read_record(std::istream& stream, CargoVehicle& object)
 {
     double value = 0;
-    if (read_record(stream, static_cast<Vehicle&>(object)) && read_number(stream, value))
+    if (!read_record(stream, static_cast<Vehicle&>(object)).fail() && !read_number(stream, value).fail())
         object.set_payload(value);
 
     return stream;
@@ -72,7 +72,7 @@ static std::ostream& write_record(std::ostream& stream, const CargoVehicle& obje
 static std::istream& read_record(std::istream& stream, PassengerVehicle& object)
 {
     int value = 0;
-    if (read_record(stream, static_cast<Vehicle&>(object)) && read_number(stream, value))
+    if (!read_record(stream, static_cast<Vehicle&>(object)).fail() && !read_number(stream, value).fail())
         object.set_seats(value);
 
     return stream;
@@ -89,7 +89,7 @@ static std::ostream& write_record(std::ostream& stream, const PassengerVehicle& 
 static std::istream& read_record(std::istream& stream, DumpTruck& object)
 {
     double value = 0;
-    if (read_record(stream, static_cast<CargoVehicle&>(object)) && read_number(stream, value))
+    if (!read_record(stream, static_cast<CargoVehicle&>(object)).fail() && !read_number(stream, value).fail())
         object.set_body_volume(value);
 
     return stream;
@@ -106,7 +106,7 @@ static std::ostream& write_record(std::ostream& stream, const DumpTruck& object)
 static std::istream& read_record(std::istream& stream, Bus& object)
 {
     int value = 0;
-    if (read_record(stream, static_cast<PassengerVehicle&>(object)) && read_number(stream, value))
+    if (!read_record(stream, static_cast<PassengerVehicle&>(object)).fail() && !read_number(stream, value).fail())
         object.set_route(value);
 
     return stream;
@@ -123,7 +123,7 @@ static std::ostream& write_record(std::ostream& stream, const Bus& object)
 static std::istream& read_record(std::istream& stream, Trolleybus& object)
 {
     double value = 0;
-    if (read_record(stream, static_cast<PassengerVehicle&>(object)) && read_number(stream, value))
+    if (!read_record(stream, static_cast<PassengerVehicle&>(object)).fail() && !read_number(stream, value).fail())
         object.set_battery_capacity(value);
 
     return stream;
@@ -146,13 +146,13 @@ static void read_tree(std::istream& stream, BinaryTree<T>& tree, FileFormat form
     else
         read_number(stream, count);
 
-    if (!stream || count < 0)
+    if (stream.fail() || count < 0)
     {
         stream.setstate(std::ios::failbit);
         return;
     }
 
-    for (int i = 0; i < count && stream; i++)
+    for (int i = 0; i < count && !stream.fail(); i++)
     {
         T object;
         if (format == FileFormat::Text)
@@ -160,7 +160,7 @@ static void read_tree(std::istream& stream, BinaryTree<T>& tree, FileFormat form
         else
             read_record(stream, object);
 
-        if (stream)
+        if (!stream.fail())
             tree.add(object);
     }
 }
@@ -181,7 +181,7 @@ static void write_tree(std::ostream& stream, const BinaryTree<T>& tree, FileForm
         else
             write_record(stream, object);
 
-        if (!stream)
+        if (stream.fail())
             return;
     }
 }
@@ -190,7 +190,8 @@ static void write_tree(std::ostream& stream, const BinaryTree<T>& tree, FileForm
 std::istream& operator>>(std::istream& stream, Fleet& fleet)
 {
     String signature;
-    if (!(stream >> signature) || signature != FILE_SIGNATURE)
+    stream >> signature;
+    if (stream.fail() || signature != FILE_SIGNATURE)
     {
         stream.setstate(std::ios::failbit);
         return stream;
@@ -218,7 +219,7 @@ std::ostream& operator<<(std::ostream& stream, const Fleet& fleet)
 std::istream& read_binary(std::istream& stream, Fleet& fleet)
 {
     char signature[sizeof(FILE_SIGNATURE) - 1]{};
-    if (!stream.read(signature, sizeof(signature)) || !std::equal(signature, signature + sizeof(signature), FILE_SIGNATURE))
+    if (stream.read(signature, sizeof(signature)).fail() || !std::equal(signature, signature + sizeof(signature), FILE_SIGNATURE))
     {
         stream.setstate(std::ios::failbit);
         return stream;

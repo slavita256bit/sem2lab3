@@ -56,7 +56,8 @@ void Trolleybus::print_header(std::ostream& stream) const
 std::istream& operator>>(std::istream& stream, Trolleybus& object)
 {
     double value = 0;
-    if (stream >> static_cast<PassengerVehicle&>(object) >> value)
+    stream >> static_cast<PassengerVehicle&>(object) >> value;
+    if (!stream.fail())
         object.set_battery_capacity(value);
 
     return stream;

@@ -10,7 +10,7 @@ protected:
 
     File(const String& path, std::ios::openmode mode) : stream(path.begin(), mode)
     {
-        if (!this->stream)
+        if (this->stream.fail())
             throw ErrorFile(ErrorCode::FileOpen, "Не удалось открыть файл");
     }
 

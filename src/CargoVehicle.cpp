@@ -48,7 +48,8 @@ void CargoVehicle::read_fields(std::istream& stream)
 std::istream& operator>>(std::istream& stream, CargoVehicle& object)
 {
     double value = 0;
-    if (stream >> static_cast<Vehicle&>(object) >> value)
+    stream >> static_cast<Vehicle&>(object) >> value;
+    if (!stream.fail())
         object.set_payload(value);
 
     return stream;

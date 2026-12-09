@@ -14,7 +14,7 @@ namespace input
     {
         String line(MAX_LENGTH);
         stream.getline(line.begin(), line.get_length() + 1);
-        if (stream)
+        if (!stream.fail())
         {
             int length = static_cast<int>(stream.gcount()) - (stream.eof() ? 0 : 1);
             return line(0, length);

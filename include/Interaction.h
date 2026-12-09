@@ -2,6 +2,12 @@
 #include "BinaryTree.h"
 #include <iostream>
 
+class Fleet;
+
+
+void demonstrate_errors();
+int run_menu(Fleet& fleet);
+
 template<typename T>
 class Interaction
 {
@@ -17,7 +23,7 @@ private:
 public:
     explicit Interaction(BinaryTree<T>& tree) : tree(tree) {}
 
-    void run(int action);                                         // Выполнение действия меню
+    void run();                                         // Выполнение действия меню
 };
 
 #include "Interaction.tpp"

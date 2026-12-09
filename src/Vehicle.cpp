@@ -1,4 +1,5 @@
 #include "Vehicle.h"
+#include <cctype>
 #include "Input.h"
 #include "InputError.h"
 #include <format>
@@ -66,7 +67,19 @@ std::istream& operator>>(std::istream& stream, Vehicle& object)
 {
     String brand;
     int year = 0;
-    if (stream >> brand >> year)
+    stream >> brand;
+    if (stream.fail())
+        return stream;
+
+    int separator = stream.peek();
+    if (separator == std::char_traits<char>::eof() || !std::isspace(static_cast<unsigned char>(separator)))
+    {
+        stream.setstate(std::ios::failbit);
+        return stream;
+    }
+
+    stream >> year;
+    if (!stream.fail())
     {
         object.set_brand(brand);
         object.set_year(year);

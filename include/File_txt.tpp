@@ -4,7 +4,8 @@
 template<typename T>
 void File_txt<T>::read(T& object)
 {
-    if (!(this->stream >> object))
+    this->stream >> object;
+    if (this->stream.fail())
         throw ErrorFile(ErrorCode::FileRead, "Ошибка чтения текстовой записи");
 }
 
@@ -12,7 +13,8 @@ void File_txt<T>::read(T& object)
 template<typename T>
 void File_txt<T>::write(const T& object)
 {
-    if (!(this->stream << object << '\n'))
+    this->stream << object << '\n';
+    if (this->stream.fail())
         throw ErrorFile(ErrorCode::FileWrite, "Ошибка записи текстовой строки");
 }
 

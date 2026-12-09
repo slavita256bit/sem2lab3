@@ -50,7 +50,8 @@ void Bus::print_header(std::ostream& stream) const
 std::istream& operator>>(std::istream& stream, Bus& object)
 {
     int value = 0;
-    if (stream >> static_cast<PassengerVehicle&>(object) >> value)
+    stream >> static_cast<PassengerVehicle&>(object) >> value;
+    if (!stream.fail())
         object.set_route(value);
 
     return stream;
