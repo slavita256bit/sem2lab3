@@ -20,7 +20,7 @@ bool edit_field(Vehicle& object)
     if (object.change_field(static_cast<VehicleField>(field)))
         return true;
 
-    if (std::cin)
+    if (!std::cin.fail())
         std::cout << "У транспорта нет такого параметра.\n";
 
     return false;

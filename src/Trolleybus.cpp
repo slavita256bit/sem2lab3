@@ -18,7 +18,8 @@ void Trolleybus::set_battery_capacity(double value)
 void Trolleybus::read_battery_capacity(std::istream& stream)
 {
     double value = 0;
-    if (stream >> value)
+    stream >> value;
+    if (!stream.fail())
         this->set_battery_capacity(value);
 }
 
@@ -45,7 +46,7 @@ std::istream& operator>>(std::istream& stream, Trolleybus& object)
 {
     std::cout << "Введите характеристики троллейбуса.\n";
     stream >> static_cast<PassengerVehicle&>(object);
-    if (!stream)
+    if (stream.fail())
         return stream;
     std::cout << BATTERY_CAPACITY_FIELD_NAME << " (кВт·ч): ";
     object.read_battery_capacity(stream);

@@ -24,7 +24,7 @@ int main()
     trolleybuses.add(Trolleybus("Transformer", 2024, 35, 60.5));
 #endif
 
-    while (std::cin)
+    while (!std::cin.fail())
     {
         std::cout << '\n';
         std::cout << "1 - самосвал (DumpTruck)\n";
@@ -33,16 +33,17 @@ int main()
         std::cout << "0 - завершить программу\n";
         std::cout << "Класс: ";
         int type = 0;
-        if (!input::read_choice(std::cin, type, 0, 3))
-            continue;
-        if (type == 0)
+        std::cin >> type;
+        if (std::cin.fail())
             break;
 
         switch (type)
         {
+        case 0: return 0;
         case 1: Interaction(dump_trucks).run(); break;
         case 2: Interaction(buses).run(); break;
         case 3: Interaction(trolleybuses).run(); break;
+        default: std::cout << "Неверный класс\n"; break;
         }
     }
 

@@ -44,7 +44,7 @@ void Interaction<T>::run()
             this->remove_object(number);
     }
 
-    if (std::cin)
+    if (!std::cin.fail())
     {
         std::cout << '\n';
         this->print_table();
@@ -64,7 +64,8 @@ template<typename T>
 void Interaction<T>::add_object()
 {
     T object;
-    if (std::cin >> object)
+    std::cin >> object;
+    if (!std::cin.fail())
         this->tree.add(object);
 }
 

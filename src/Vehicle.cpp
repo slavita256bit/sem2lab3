@@ -33,14 +33,16 @@ bool Vehicle::change_field(VehicleField field)
     {
         std::cout << "Новая " << BRAND_FIELD_NAME << ": ";
         String value;
-        if (std::cin >> value)
+        std::cin >> value;
+        if (!std::cin.fail())
             this->set_brand(value);
     }
     else if (field == VehicleField::Year)
     {
         std::cout << "Новое значение: ";
         int value = 0;
-        if (std::cin >> value)
+        std::cin >> value;
+        if (!std::cin.fail())
             this->set_year(value);
     }
     else
@@ -59,12 +61,14 @@ std::istream& operator>>(std::istream& stream, Vehicle& object)
 {
     std::cout << BRAND_FIELD_NAME << ": ";
     String brand;
-    if (!(stream >> brand))
+    stream >> brand;
+    if (stream.fail())
         return stream;
     object.set_brand(brand);
     std::cout << YEAR_FIELD_NAME << " выпуска: ";
     int value = 0;
-    if (stream >> value)
+    stream >> value;
+    if (!stream.fail())
         object.set_year(value);
 
     return stream;

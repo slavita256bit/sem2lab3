@@ -22,7 +22,8 @@ bool Bus::change_field(VehicleField field)
 
     std::cout << "Новое значение: ";
     int value = 0;
-    if (std::cin >> value)
+    std::cin >> value;
+    if (!std::cin.fail())
         this->set_route(value);
 
     return static_cast<bool>(std::cin);
@@ -39,11 +40,12 @@ std::istream& operator>>(std::istream& stream, Bus& object)
 {
     std::cout << "Введите характеристики автобуса.\n";
     stream >> static_cast<PassengerVehicle&>(object);
-    if (!stream)
+    if (stream.fail())
         return stream;
     std::cout << ROUTE_FIELD_NAME << ": ";
     int value = 0;
-    if (stream >> value)
+    stream >> value;
+    if (!stream.fail())
         object.set_route(value);
 
     return stream;

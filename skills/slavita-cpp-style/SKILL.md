@@ -59,6 +59,10 @@ does it solve, and could more direct code solve that problem?
 
 Briefly communicate significant design changes, then continue the authorized work.
 
+Ask before introducing a C++ facility or standard-library API the student has not
+used or approved. Explain what it would simplify and show an option using familiar
+tools. Continue work that does not depend on the answer.
+
 ## 3. Implement in the agreed style
 
 Follow references/codestyle.md while preserving the project's latest local refinements.
@@ -76,6 +80,12 @@ EOF handling, retrying recoverable input, and preserving objects become necessar
 Do not confuse index/menu/bounds validation with cin.fail() checks.
 
 ## 4. Review the implementation again
+
+When the student asks for a review, start with the approach: which component owns
+each operation, how a new case is added, and whether a familiar, simpler design
+would do the job. Describe reproducible defects separately. When several lab
+branches share a flow, review their actual entry points together and preserve the
+features assigned to each lab.
 
 Reread the final code and diff, not just compiler output.
 
