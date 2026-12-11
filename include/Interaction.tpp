@@ -44,11 +44,8 @@ void Interaction<T>::run()
             this->remove_object(number);
     }
 
-    if (!std::cin.fail())
-    {
-        std::cout << '\n';
-        this->print_table();
-    }
+    std::cout << '\n';
+    this->print_table();
 }
 
 // Вывод таблицы
@@ -75,7 +72,7 @@ void Interaction<T>::edit_object(int number)
 {
     T object = this->tree[number];
     BinaryTree<T>* original = this->tree.find(object);
-    if (!original || !edit_field(object))
+    if (!original || !edit_field(object) || std::cin.fail())
         return;
 
     this->tree.add(object);

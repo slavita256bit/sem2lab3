@@ -21,12 +21,9 @@ bool DumpTruck::change_field(VehicleField field)
         return CargoVehicle::change_field(field);
 
     std::cout << BODY_VOLUME_FIELD_NAME << ", м3: ";
-    double value = 0;
-    std::cin >> value;
-    if (!std::cin.fail())
-        this->set_body_volume(value);
+    std::cin >> this->body_volume;
 
-    return static_cast<bool>(std::cin);
+    return true;
 }
 
 // Вывод шапки таблицы
@@ -40,13 +37,8 @@ std::istream& operator>>(std::istream& stream, DumpTruck& object)
 {
     std::cout << "Введите характеристики самосвала.\n";
     stream >> static_cast<CargoVehicle&>(object);
-    if (stream.fail())
-        return stream;
     std::cout << BODY_VOLUME_FIELD_NAME << " (м3): ";
-    double value = 0;
-    stream >> value;
-    if (!stream.fail())
-        object.set_body_volume(value);
+    stream >> object.body_volume;
 
     return stream;
 }

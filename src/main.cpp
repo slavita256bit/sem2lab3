@@ -24,7 +24,7 @@ int main()
     trolleybuses.add(Trolleybus("Transformer", 2024, 35, 60.5));
 #endif
 
-    while (!std::cin.fail())
+    while (true)
     {
         std::cout << '\n';
         std::cout << "1 - самосвал (DumpTruck)\n";

@@ -21,12 +21,9 @@ bool PassengerVehicle::change_field(VehicleField field)
         return Vehicle::change_field(field);
 
     std::cout << "Новое значение: ";
-    int value = 0;
-    std::cin >> value;
-    if (!std::cin.fail())
-        this->set_seats(value);
+    std::cin >> this->seats;
 
-    return static_cast<bool>(std::cin);
+    return true;
 }
 
 // Вывод шапки таблицы
@@ -39,13 +36,8 @@ void PassengerVehicle::print_header(std::ostream& stream) const
 std::istream& operator>>(std::istream& stream, PassengerVehicle& object)
 {
     stream >> static_cast<Vehicle&>(object);
-    if (stream.fail())
-        return stream;
     std::cout << SEATS_FIELD_NAME << ": ";
-    int value = 0;
-    stream >> value;
-    if (!stream.fail())
-        object.set_seats(value);
+    stream >> object.seats;
 
     return stream;
 }

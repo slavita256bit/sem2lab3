@@ -21,12 +21,9 @@ bool CargoVehicle::change_field(VehicleField field)
         return Vehicle::change_field(field);
 
     std::cout << PAYLOAD_FIELD_NAME << ", т: ";
-    double value = 0;
-    std::cin >> value;
-    if (!std::cin.fail())
-        this->set_payload(value);
+    std::cin >> this->payload;
 
-    return static_cast<bool>(std::cin);
+    return true;
 }
 
 // Вывод шапки таблицы
@@ -40,13 +37,8 @@ void CargoVehicle::print_header(std::ostream& stream) const
 std::istream& operator>>(std::istream& stream, CargoVehicle& object)
 {
     stream >> static_cast<Vehicle&>(object);
-    if (stream.fail())
-        return stream;
     std::cout << PAYLOAD_FIELD_NAME << " (т): ";
-    double value = 0;
-    stream >> value;
-    if (!stream.fail())
-        object.set_payload(value);
+    stream >> object.payload;
 
     return stream;
 }

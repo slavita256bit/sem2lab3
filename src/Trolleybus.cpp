@@ -17,10 +17,7 @@ void Trolleybus::set_battery_capacity(double value)
 // Ввод ёмкости аккумулятора
 void Trolleybus::read_battery_capacity(std::istream& stream)
 {
-    double value = 0;
-    stream >> value;
-    if (!stream.fail())
-        this->set_battery_capacity(value);
+    stream >> this->battery_capacity;
 }
 
 // Изменение выбранного поля
@@ -32,7 +29,7 @@ bool Trolleybus::change_field(VehicleField field)
     std::cout << "Новое значение: ";
     this->read_battery_capacity(std::cin);
 
-    return static_cast<bool>(std::cin);
+    return true;
 }
 
 // Вывод шапки таблицы
@@ -46,8 +43,6 @@ std::istream& operator>>(std::istream& stream, Trolleybus& object)
 {
     std::cout << "Введите характеристики троллейбуса.\n";
     stream >> static_cast<PassengerVehicle&>(object);
-    if (stream.fail())
-        return stream;
     std::cout << BATTERY_CAPACITY_FIELD_NAME << " (кВт·ч): ";
     object.read_battery_capacity(stream);
 

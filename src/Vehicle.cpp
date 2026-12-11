@@ -32,23 +32,17 @@ bool Vehicle::change_field(VehicleField field)
     if (field == VehicleField::Brand)
     {
         std::cout << "Новая " << BRAND_FIELD_NAME << ": ";
-        String value;
-        std::cin >> value;
-        if (!std::cin.fail())
-            this->set_brand(value);
+        std::cin >> this->brand;
     }
     else if (field == VehicleField::Year)
     {
         std::cout << "Новое значение: ";
-        int value = 0;
-        std::cin >> value;
-        if (!std::cin.fail())
-            this->set_year(value);
+        std::cin >> this->year;
     }
     else
         return false;
 
-    return static_cast<bool>(std::cin);
+    return true;
 }
 
 // Вывод шапки таблицы
@@ -60,16 +54,9 @@ void Vehicle::print_header(std::ostream& stream) const
 std::istream& operator>>(std::istream& stream, Vehicle& object)
 {
     std::cout << BRAND_FIELD_NAME << ": ";
-    String brand;
-    stream >> brand;
-    if (stream.fail())
-        return stream;
-    object.set_brand(brand);
+    stream >> object.brand;
     std::cout << YEAR_FIELD_NAME << " выпуска: ";
-    int value = 0;
-    stream >> value;
-    if (!stream.fail())
-        object.set_year(value);
+    stream >> object.year;
 
     return stream;
 }

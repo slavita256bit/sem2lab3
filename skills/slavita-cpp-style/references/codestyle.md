@@ -103,7 +103,9 @@ override them. Do not clean up incidental old inconsistencies throughout a repos
   explicit cast, avoiding repetition of the type name.
 - Do not use a stream as a boolean condition. This includes `if (std::cin)`,
   `if (!stream)`, `while (stream)`, and tests of the result of `>>` or `<<`.
-  When a check is needed, use `fail()`, `bad()`, or `eof()` explicitly.
+  Do not check the stream after every field. Check once where failure affects
+  the operation, such as selecting an index, committing a record, reading a line,
+  or loading a file. Use `fail()`, `bad()`, or `eof()` explicitly there.
 - Add virtual methods for actual dispatch needs, override for overrides, and a
   virtual destructor for a polymorphic base. Do not make every method virtual.
 - Fix shadowing, incorrect override, use-after-free, and noexcept issues instead
