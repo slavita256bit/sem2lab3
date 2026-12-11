@@ -1,6 +1,4 @@
-#ifndef SEM2LAB3_INTERACTION_TPP
-#define SEM2LAB3_INTERACTION_TPP
-#include "Interaction.h"
+#pragma once
 #include "Input.h"
 #include <iostream>
 
@@ -62,8 +60,7 @@ void Interaction<T>::add_object()
 {
     T object;
     std::cin >> object;
-    if (!std::cin.fail())
-        this->tree.add(object);
+    this->tree.add(object);
 }
 
 // Изменение объекта
@@ -72,7 +69,7 @@ void Interaction<T>::edit_object(int number)
 {
     T object = this->tree[number];
     BinaryTree<T>* original = this->tree.find(object);
-    if (!original || !edit_field(object) || std::cin.fail())
+    if (!original || !edit_field(object))
         return;
 
     this->tree.add(object);
@@ -87,5 +84,3 @@ void Interaction<T>::remove_object(int number)
     if (auto* original = this->tree.find(object))
         original->remove();
 }
-
-#endif

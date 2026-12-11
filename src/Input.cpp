@@ -7,8 +7,6 @@ namespace input
     bool read_choice(std::istream& stream, int& number, int min, int max)
     {
         stream >> number;
-        if (stream.fail())
-            return false;
 
         if (number < min || number > max)
         {

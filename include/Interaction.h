@@ -1,5 +1,4 @@
-#ifndef SEM2LAB3_INTERACTION_H
-#define SEM2LAB3_INTERACTION_H
+#pragma once
 #include "BinaryTree.h"
 
 class Vehicle;
@@ -24,5 +23,3 @@ public:
 };
 
 #include "Interaction.tpp"
-
-#endif

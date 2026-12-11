@@ -34,8 +34,6 @@ int main()
         std::cout << "Класс: ";
         int type = 0;
         std::cin >> type;
-        if (std::cin.fail())
-            break;
 
         switch (type)
         {
