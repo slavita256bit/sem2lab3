@@ -14,7 +14,4 @@ protected:
             throw ErrorFile(ErrorCode::FileOpen, "Не удалось открыть файл");
     }
 
-public:
-    void finish_read();                                                                             // Проверка конца файла
-    void finish_write();                                                                            // Завершение записи
 };

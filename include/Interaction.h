@@ -2,11 +2,13 @@
 #include "BinaryTree.h"
 #include <iostream>
 
-class Fleet;
+class DumpTruck;
+class Bus;
+class Trolleybus;
 
 
 void demonstrate_errors();
-int run_menu(Fleet& fleet);
+int run_menu(BinaryTree<DumpTruck>& dump_trucks, BinaryTree<Bus>& buses, BinaryTree<Trolleybus>& trolleybuses);
 
 template<typename T>
 class Interaction

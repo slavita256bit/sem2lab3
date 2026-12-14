@@ -1,4 +1,5 @@
 #pragma once
+#include "Interaction.h"
 #include "Vehicle.h"
 #include "Input.h"
 #include "InputError.h"

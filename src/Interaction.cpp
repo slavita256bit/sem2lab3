@@ -1,13 +1,17 @@
 #include "Interaction.h"
 #include <sstream>
-#include "Fleet.h"
+#include "FileTxt.h"
+#include "FileBin.h"
+#include "DumpTruck.h"
+#include "Bus.h"
+#include "Trolleybus.h"
 #include "ErrorFile.h"
 
 #define TEXT_FILE_PATH "transport.txt"
 #define BINARY_FILE_PATH "transport.bin"
 
 // Выбор источника данных
-static void select_source(Fleet& fleet)
+static void select_source(BinaryTree<DumpTruck>& dump_trucks, BinaryTree<Bus>& buses, BinaryTree<Trolleybus>& trolleybuses)
 {
     while (true)
     {
@@ -18,12 +22,36 @@ static void select_source(Fleet& fleet)
         if (source == 0)
             return;
 
-        auto format = static_cast<FileFormat>(source);
+        bool text = source == 1;
+        String path = input::read_path(std::cin, text ? TEXT_FILE_PATH : BINARY_FILE_PATH);
         try
         {
-            String path = input::read_path(std::cin, format == FileFormat::Text ? TEXT_FILE_PATH : BINARY_FILE_PATH);
-            fleet.load(format, path);
+            BinaryTree<DumpTruck> loaded_dump_trucks;
+            BinaryTree<Bus> loaded_buses;
+            BinaryTree<Trolleybus> loaded_trolleybuses;
+
+            if (text)
+            {
+                FileTxt file(path, std::ios::in);
+                file.read(loaded_dump_trucks);
+                file.read(loaded_buses);
+                file.read(loaded_trolleybuses);
+            }
+            else
+            {
+                FileBin file(path, std::ios::in);
+                file.read(loaded_dump_trucks, &CargoVehicle::set_payload, &DumpTruck::set_body_volume);
+                file.read(loaded_buses, &PassengerVehicle::set_seats, &Bus::set_route);
+                file.read(loaded_trolleybuses, &PassengerVehicle::set_seats, &Trolleybus::set_battery_capacity);
+            }
+            dump_trucks.swap(loaded_dump_trucks);
+            buses.swap(loaded_buses);
+            trolleybuses.swap(loaded_trolleybuses);
             return;
+        }
+        catch (const InputError&)
+        {
+            std::cout << "В файле недопустимое поле объекта.\n";
         }
         catch (const ErrorFile& error)
         {
@@ -33,7 +61,7 @@ static void select_source(Fleet& fleet)
 }
 
 // Выбор сохранения при выходе
-static bool confirm_exit(const Fleet& fleet)
+static bool confirm_exit(BinaryTree<DumpTruck>& dump_trucks, BinaryTree<Bus>& buses, BinaryTree<Trolleybus>& trolleybuses)
 {
     std::cout << "0 - выйти без сохранения\n";
     std::cout << "1 - сохранить в текстовый файл\n";
@@ -45,11 +73,24 @@ static bool confirm_exit(const Fleet& fleet)
     if (target == 3)
         return false;
 
-    auto format = static_cast<FileFormat>(target);
+    bool text = target == 1;
     try
     {
-        String path = input::read_path(std::cin, format == FileFormat::Text ? TEXT_FILE_PATH : BINARY_FILE_PATH);
-        fleet.save(format, path);
+        String path = input::read_path(std::cin, text ? TEXT_FILE_PATH : BINARY_FILE_PATH);
+        if (text)
+        {
+            FileTxt file(path, std::ios::out);
+            file.write(dump_trucks);
+            file.write(buses);
+            file.write(trolleybuses);
+        }
+        else
+        {
+            FileBin file(path, std::ios::out);
+            file.write(dump_trucks, &CargoVehicle::get_payload, &DumpTruck::get_body_volume);
+            file.write(buses, &PassengerVehicle::get_seats, &Bus::get_route);
+            file.write(trolleybuses, &PassengerVehicle::get_seats, &Trolleybus::get_battery_capacity);
+        }
         return true;
     }
     catch (const ErrorFile& error)
@@ -99,11 +140,11 @@ void demonstrate_errors()
 }
 
 // Выбор класса и запуск его меню
-int run_menu(Fleet& fleet)
+int run_menu(BinaryTree<DumpTruck>& dump_trucks, BinaryTree<Bus>& buses, BinaryTree<Trolleybus>& trolleybuses)
 {
     try
     {
-        select_source(fleet);
+        select_source(dump_trucks, buses, trolleybuses);
 
         while (true)
         {
@@ -119,11 +160,11 @@ int run_menu(Fleet& fleet)
             {
                 switch (type)
                 {
-                case 0: if (confirm_exit(fleet)) return 0; break;
-                case 1: Interaction(fleet.get_dump_trucks()).run(); break;
-                case 2: Interaction(fleet.get_buses()).run(); break;
-                case 3: Interaction(fleet.get_trolleybuses()).run(); break;
-                default: throw InputError(ErrorCode::ValueOutOfRange, "Неизвестный класс транспорта", "класс");
+                case 0: if (confirm_exit(dump_trucks, buses, trolleybuses)) return 0; break;
+                case 1: Interaction(dump_trucks).run(); break;
+                case 2: Interaction(buses).run(); break;
+                case 3: Interaction(trolleybuses).run(); break;
+                default: break;
                 }
             }
             catch (const ContainerError& error)

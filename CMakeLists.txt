@@ -11,7 +11,6 @@ add_executable(sem2lab3
     src/InputError.cpp
     src/ContainerError.cpp
     src/File.cpp
-    src/Fleet.cpp
     src/Input.cpp
     src/Interaction.cpp
     src/String.cpp

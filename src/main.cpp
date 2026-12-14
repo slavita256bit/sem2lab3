@@ -1,5 +1,7 @@
 #include "Interaction.h"
-#include "Fleet.h"
+#include "DumpTruck.h"
+#include "Bus.h"
+#include "Trolleybus.h"
 
 // #define DEMONSTRATE_ERRORS
 
@@ -9,8 +11,10 @@ int main()
     demonstrate_errors();
     return 0;
 #else
-    Fleet fleet;
-    return run_menu(fleet);
+    BinaryTree<DumpTruck> dump_trucks;
+    BinaryTree<Bus> buses;
+    BinaryTree<Trolleybus> trolleybuses;
+    return run_menu(dump_trucks, buses, trolleybuses);
 #endif
 }
 

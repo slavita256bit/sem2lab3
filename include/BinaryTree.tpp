@@ -1,4 +1,5 @@
 #pragma once
+#include "BinaryTree.h"
 #include <format>
 #include <ranges>
 #include <utility>

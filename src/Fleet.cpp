@@ -1,10 +1,12 @@
-#include "Fleet.h"
-#include "File_txt.h"
-#include "File_bin.h"
-#include "InputError.h"
-#include <algorithm>
+#include "FileTrees.h"
+#include "BinaryTree.h"
+#include "DumpTruck.h"
+#include "Bus.h"
+#include "Trolleybus.h"
 
-static const char FILE_SIGNATURE[] = "SEM2LAB6";
+#include "FileTxt.h"
+#include "FileTrees.h"
+#include "InputError.h"
 
 // Чтение числового значения
 template<typename T>
@@ -138,7 +140,7 @@ static std::ostream& write_record(std::ostream& stream, const Trolleybus& object
 
 // Чтение количества записей и записей дерева
 template<typename T>
-static void read_tree(std::istream& stream, BinaryTree<T>& tree, FileFormat format)
+void read_tree(std::istream& stream, BinaryTree<T>& tree, FileFormat format)
 {
     int count = 0;
     if (format == FileFormat::Text)
@@ -167,7 +169,7 @@ static void read_tree(std::istream& stream, BinaryTree<T>& tree, FileFormat form
 
 // Запись количества записей и записей дерева
 template<typename T>
-static void write_tree(std::ostream& stream, const BinaryTree<T>& tree, FileFormat format)
+void write_tree(std::ostream& stream, const BinaryTree<T>& tree, FileFormat format)
 {
     if (format == FileFormat::Text)
         stream << tree.size() << '\n';
@@ -186,123 +188,12 @@ static void write_tree(std::ostream& stream, const BinaryTree<T>& tree, FileForm
     }
 }
 
-// Чтение текстового снимка
-std::istream& operator>>(std::istream& stream, Fleet& fleet)
-{
-    String signature;
-    stream >> signature;
-    if (stream.fail() || signature != FILE_SIGNATURE)
-    {
-        stream.setstate(std::ios::failbit);
-        return stream;
-    }
 
-    read_tree(stream, fleet.dump_trucks, FileFormat::Text);
-    read_tree(stream, fleet.buses, FileFormat::Text);
-    read_tree(stream, fleet.trolleybuses, FileFormat::Text);
+template void read_tree(std::istream&, BinaryTree<DumpTruck>&, FileFormat);
+template void write_tree(std::ostream&, const BinaryTree<DumpTruck>&, FileFormat);
 
-    return stream;
-}
+template void read_tree(std::istream&, BinaryTree<Bus>&, FileFormat);
+template void write_tree(std::ostream&, const BinaryTree<Bus>&, FileFormat);
 
-// Запись текстового снимка
-std::ostream& operator<<(std::ostream& stream, const Fleet& fleet)
-{
-    stream << FILE_SIGNATURE << '\n';
-    write_tree(stream, fleet.dump_trucks, FileFormat::Text);
-    write_tree(stream, fleet.buses, FileFormat::Text);
-    write_tree(stream, fleet.trolleybuses, FileFormat::Text);
-
-    return stream;
-}
-
-// Чтение бинарного снимка
-std::istream& read_binary(std::istream& stream, Fleet& fleet)
-{
-    char signature[sizeof(FILE_SIGNATURE) - 1]{};
-    if (stream.read(signature, sizeof(signature)).fail() || !std::equal(signature, signature + sizeof(signature), FILE_SIGNATURE))
-    {
-        stream.setstate(std::ios::failbit);
-        return stream;
-    }
-
-    read_tree(stream, fleet.dump_trucks, FileFormat::Binary);
-    read_tree(stream, fleet.buses, FileFormat::Binary);
-    read_tree(stream, fleet.trolleybuses, FileFormat::Binary);
-
-    return stream;
-}
-
-// Запись бинарного снимка
-std::ostream& write_binary(std::ostream& stream, const Fleet& fleet)
-{
-    stream.write(FILE_SIGNATURE, sizeof(FILE_SIGNATURE) - 1);
-    write_tree(stream, fleet.dump_trucks, FileFormat::Binary);
-    write_tree(stream, fleet.buses, FileFormat::Binary);
-    write_tree(stream, fleet.trolleybuses, FileFormat::Binary);
-
-    return stream;
-}
-
-// Загрузка всех деревьев
-void Fleet::load(FileFormat format, const String& path)
-{
-    Fleet loaded;
-    try
-    {
-        if (format == FileFormat::Text)
-        {
-            File_txt<Fleet> file(path, std::ios::in);
-            file.read(loaded);
-            file.finish_read();
-        }
-        else
-        {
-            File_bin<Fleet> file(path, std::ios::in);
-            file.read(loaded);
-            file.finish_read();
-        }
-    }
-    catch (const InputError&)
-    {
-        throw ErrorFile(ErrorCode::FileRead, "В файле недопустимое поле объекта");
-    }
-
-    this->dump_trucks.swap(loaded.dump_trucks);
-    this->buses.swap(loaded.buses);
-    this->trolleybuses.swap(loaded.trolleybuses);
-}
-
-// Сохранение всех деревьев
-void Fleet::save(FileFormat format, const String& path) const
-{
-    if (format == FileFormat::Text)
-    {
-        File_txt<Fleet> file(path, std::ios::out);
-        file.write(*this);
-        file.finish_write();
-    }
-    else
-    {
-        File_bin<Fleet> file(path, std::ios::out);
-        file.write(*this);
-        file.finish_write();
-    }
-}
-
-// Дерево самосвалов
-BinaryTree<DumpTruck>& Fleet::get_dump_trucks()
-{
-    return this->dump_trucks;
-}
-
-// Дерево автобусов
-BinaryTree<Bus>& Fleet::get_buses()
-{
-    return this->buses;
-}
-
-// Дерево троллейбусов
-BinaryTree<Trolleybus>& Fleet::get_trolleybuses()
-{
-    return this->trolleybuses;
-}
+template void read_tree(std::istream&, BinaryTree<Trolleybus>&, FileFormat);
+template void write_tree(std::ostream&, const BinaryTree<Trolleybus>&, FileFormat);
