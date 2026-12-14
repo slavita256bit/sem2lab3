@@ -12,7 +12,7 @@ void FileTxt::read(BinaryTree<T>& tree)
     for (int i = 0; i < count && !this->stream.fail(); i++)
     {
         T object;
-        this->stream >> object;
+        static_cast<std::istream&>(this->stream) >> object;
         if (!this->stream.fail())
             tree.add(object);
     }
@@ -25,7 +25,7 @@ void FileTxt::write(const BinaryTree<T>& tree)
     this->stream << tree.size() << '\n';
     for (const T& object : iterate(tree))
     {
-        this->stream << object << '\n';
+        static_cast<std::ostream&>(this->stream) << object << '\n';
         if (this->stream.fail())
             return;
     }

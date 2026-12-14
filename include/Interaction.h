@@ -7,8 +7,9 @@ class Bus;
 class Trolleybus;
 
 
-void demonstrate_errors();
-int run_menu(BinaryTree<DumpTruck>& dump_trucks, BinaryTree<Bus>& buses, BinaryTree<Trolleybus>& trolleybuses);
+// void demonstrate_errors();
+void select_source(BinaryTree<DumpTruck>& dump_trucks, BinaryTree<Bus>& buses, BinaryTree<Trolleybus>& trolleybuses);
+bool confirm_exit(BinaryTree<DumpTruck>& dump_trucks, BinaryTree<Bus>& buses, BinaryTree<Trolleybus>& trolleybuses);
 
 template<typename T>
 class Interaction
@@ -25,7 +26,7 @@ private:
 public:
     explicit Interaction(BinaryTree<T>& tree) : tree(tree) {}
 
-    void run();                                         // Выполнение действия меню
+    void run();                                                   // Выполнение действия меню
 };
 
 #include "Interaction.tpp"

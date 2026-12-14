@@ -53,6 +53,25 @@ void Trolleybus::print_header(std::ostream& stream) const
 }
 
 // Чтение текстовой записи
+std::fstream& operator>>(std::fstream& stream, Trolleybus& object)
+{
+    stream >> static_cast<PassengerVehicle&>(object);
+    double value = 0;
+    stream.read(reinterpret_cast<char*>(&value), sizeof(value));
+    if (!stream.fail())
+        object.set_battery_capacity(value);
+
+    return stream;
+}
+
+std::fstream& operator<<(std::fstream& stream, const Trolleybus& object)
+{
+    stream << static_cast<const PassengerVehicle&>(object);
+    double value = object.get_battery_capacity();
+    stream.write(reinterpret_cast<const char*>(&value), sizeof(value));
+    return stream;
+}
+
 std::istream& operator>>(std::istream& stream, Trolleybus& object)
 {
     double value = 0;

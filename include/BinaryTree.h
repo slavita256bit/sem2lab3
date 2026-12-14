@@ -43,6 +43,7 @@ public:
 
     BinaryTree(const BinaryTree&) = delete;
     BinaryTree& operator=(const BinaryTree&) = delete;
+    BinaryTree& operator=(BinaryTree&& other) noexcept;                                               // Перемещение дерева
 
     bool empty() const;                                  // Проверка пустого дерева
     int size() const;                                    // Получение количества объектов

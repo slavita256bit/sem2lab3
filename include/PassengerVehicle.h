@@ -1,4 +1,5 @@
 #pragma once
+#include <fstream>
 #include "Vehicle.h"
 
 #define MAX_SEATS 200
@@ -39,6 +40,8 @@ public:
     bool operator==(const PassengerVehicle& other) const;                       // Равенство всех полей
     bool operator!=(const PassengerVehicle& other) const;                       // Неравенство полей
 
+    friend std::fstream& operator>>(std::fstream& stream, PassengerVehicle& object);
+    friend std::fstream& operator<<(std::fstream& stream, const PassengerVehicle& object);
     friend std::istream& operator>>(std::istream& stream, PassengerVehicle& object);
     friend std::ostream& operator<<(std::ostream& stream, const PassengerVehicle& object);
 };

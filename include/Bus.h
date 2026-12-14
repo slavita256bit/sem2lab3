@@ -1,4 +1,5 @@
 #pragma once
+#include <fstream>
 #include "PassengerVehicle.h"
 
 #define MAX_ROUTE 10000
@@ -40,6 +41,8 @@ public:
     bool operator==(const Bus& other) const;
     bool operator!=(const Bus& other) const;
 
+    friend std::fstream& operator>>(std::fstream& stream, Bus& object);
+    friend std::fstream& operator<<(std::fstream& stream, const Bus& object);
     friend std::istream& operator>>(std::istream& stream, Bus& object);
     friend std::ostream& operator<<(std::ostream& stream, const Bus& object);
 };

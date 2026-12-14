@@ -1,4 +1,5 @@
 #pragma once
+#include <fstream>
 /*
 Лабораторная работа 3 | Наследование | Вариант 5
 Транспортное средство -> грузовое -> самосвал.
@@ -73,6 +74,8 @@ public:
     bool operator==(const Vehicle& other) const;                                                    // Равенство всех полей
     bool operator!=(const Vehicle& other) const;                                                    // Неравенство полей
 
+    friend std::fstream& operator>>(std::fstream& stream, Vehicle& object);
+    friend std::fstream& operator<<(std::fstream& stream, const Vehicle& object);
     friend std::istream& operator>>(std::istream& stream, Vehicle& object);
     friend std::ostream& operator<<(std::ostream& stream, const Vehicle& object);
 };

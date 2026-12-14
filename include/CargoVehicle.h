@@ -1,4 +1,5 @@
 #pragma once
+#include <fstream>
 #include "Vehicle.h"
 
 #define CARGO_VEHICLE_TABLE_FORMAT "{:<8.8}  "
@@ -37,6 +38,8 @@ public:
     bool operator==(const CargoVehicle& other) const;                        // Равенство всех полей
     bool operator!=(const CargoVehicle& other) const;                        // Неравенство полей
 
+    friend std::fstream& operator>>(std::fstream& stream, CargoVehicle& object);
+    friend std::fstream& operator<<(std::fstream& stream, const CargoVehicle& object);
     friend std::istream& operator>>(std::istream& stream, CargoVehicle& object);
     friend std::ostream& operator<<(std::ostream& stream, const CargoVehicle& object);
 };

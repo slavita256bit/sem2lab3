@@ -1,4 +1,5 @@
 #pragma once
+#include <fstream>
 #include "CargoVehicle.h"
 
 #define DUMP_TRUCK_TABLE_FORMAT "{:<10.10}  "
@@ -39,6 +40,8 @@ public:
     bool operator==(const DumpTruck& other) const;
     bool operator!=(const DumpTruck& other) const;
 
+    friend std::fstream& operator>>(std::fstream& stream, DumpTruck& object);
+    friend std::fstream& operator<<(std::fstream& stream, const DumpTruck& object);
     friend std::istream& operator>>(std::istream& stream, DumpTruck& object);
     friend std::ostream& operator<<(std::ostream& stream, const DumpTruck& object);
 };

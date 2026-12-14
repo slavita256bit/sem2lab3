@@ -1,5 +1,6 @@
 #include "Interaction.h"
-#include <sstream>
+// #include <sstream>
+#include <utility>
 #include "FileTxt.h"
 #include "FileBin.h"
 #include "DumpTruck.h"
@@ -11,7 +12,7 @@
 #define BINARY_FILE_PATH "transport.bin"
 
 // Выбор источника данных
-static void select_source(BinaryTree<DumpTruck>& dump_trucks, BinaryTree<Bus>& buses, BinaryTree<Trolleybus>& trolleybuses)
+void select_source(BinaryTree<DumpTruck>& dump_trucks, BinaryTree<Bus>& buses, BinaryTree<Trolleybus>& trolleybuses)
 {
     while (true)
     {
@@ -40,13 +41,13 @@ static void select_source(BinaryTree<DumpTruck>& dump_trucks, BinaryTree<Bus>& b
             else
             {
                 FileBin file(path, std::ios::in);
-                file.read(loaded_dump_trucks, &CargoVehicle::set_payload, &DumpTruck::set_body_volume);
-                file.read(loaded_buses, &PassengerVehicle::set_seats, &Bus::set_route);
-                file.read(loaded_trolleybuses, &PassengerVehicle::set_seats, &Trolleybus::set_battery_capacity);
+                file.read(loaded_dump_trucks);
+                file.read(loaded_buses);
+                file.read(loaded_trolleybuses);
             }
-            dump_trucks.swap(loaded_dump_trucks);
-            buses.swap(loaded_buses);
-            trolleybuses.swap(loaded_trolleybuses);
+            dump_trucks = std::move(loaded_dump_trucks);
+            buses = std::move(loaded_buses);
+            trolleybuses = std::move(loaded_trolleybuses);
             return;
         }
         catch (const InputError&)
@@ -61,7 +62,7 @@ static void select_source(BinaryTree<DumpTruck>& dump_trucks, BinaryTree<Bus>& b
 }
 
 // Выбор сохранения при выходе
-static bool confirm_exit(BinaryTree<DumpTruck>& dump_trucks, BinaryTree<Bus>& buses, BinaryTree<Trolleybus>& trolleybuses)
+bool confirm_exit(BinaryTree<DumpTruck>& dump_trucks, BinaryTree<Bus>& buses, BinaryTree<Trolleybus>& trolleybuses)
 {
     std::cout << "0 - выйти без сохранения\n";
     std::cout << "1 - сохранить в текстовый файл\n";
@@ -87,9 +88,9 @@ static bool confirm_exit(BinaryTree<DumpTruck>& dump_trucks, BinaryTree<Bus>& bu
         else
         {
             FileBin file(path, std::ios::out);
-            file.write(dump_trucks, &CargoVehicle::get_payload, &DumpTruck::get_body_volume);
-            file.write(buses, &PassengerVehicle::get_seats, &Bus::get_route);
-            file.write(trolleybuses, &PassengerVehicle::get_seats, &Trolleybus::get_battery_capacity);
+            file.write(dump_trucks);
+            file.write(buses);
+            file.write(trolleybuses);
         }
         return true;
     }
@@ -101,6 +102,7 @@ static bool confirm_exit(BinaryTree<DumpTruck>& dump_trucks, BinaryTree<Bus>& bu
 }
 
 // Демонстрация ошибок, которые нельзя вызвать через меню
+/*
 void demonstrate_errors()
 {
     // Ошибка 8: сбой входного потока
@@ -138,50 +140,4 @@ void demonstrate_errors()
         std::cout << "Ошибка " << error.get_code() << ": " << error.get_message() << ".\n";
     }
 }
-
-// Выбор класса и запуск его меню
-int run_menu(BinaryTree<DumpTruck>& dump_trucks, BinaryTree<Bus>& buses, BinaryTree<Trolleybus>& trolleybuses)
-{
-    try
-    {
-        select_source(dump_trucks, buses, trolleybuses);
-
-        while (true)
-        {
-            std::cout << '\n';
-            std::cout << "1 - самосвал (DumpTruck)\n";
-            std::cout << "2 - автобус (Bus)\n";
-            std::cout << "3 - троллейбус (Trolleybus)\n";
-            std::cout << "0 - завершить программу\n";
-            std::cout << "Класс ";
-            int type = input::read_int(std::cin, 0, 3, "класс");
-
-            try
-            {
-                switch (type)
-                {
-                case 0: if (confirm_exit(dump_trucks, buses, trolleybuses)) return 0; break;
-                case 1: Interaction(dump_trucks).run(); break;
-                case 2: Interaction(buses).run(); break;
-                case 3: Interaction(trolleybuses).run(); break;
-                default: break;
-                }
-            }
-            catch (const ContainerError& error)
-            {
-                std::cout << "Ошибка " << error.get_code() << ": " << error.get_message();
-                if (error.get_code() != static_cast<int>(ErrorCode::ObjectNotFound))
-                    std::cout << " (" << error.get_number() << ")";
-                std::cout << ".\n";
-            }
-        }
-    }
-    catch (const InputError& error)
-    {
-        std::cout << "Ошибка " << error.get_code() << " (" << error.get_field() << "): " << error.get_message() << ".\n";
-        if (error.get_code() != static_cast<int>(ErrorCode::EndOfInput))
-            return 1;
-    }
-
-    return 0;
-}
+*/

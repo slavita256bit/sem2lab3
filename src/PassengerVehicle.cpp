@@ -44,6 +44,25 @@ void PassengerVehicle::read_fields(std::istream& stream)
 }
 
 // Чтение текстовой записи
+std::fstream& operator>>(std::fstream& stream, PassengerVehicle& object)
+{
+    stream >> static_cast<Vehicle&>(object);
+    int value = 0;
+    stream.read(reinterpret_cast<char*>(&value), sizeof(value));
+    if (!stream.fail())
+        object.set_seats(value);
+
+    return stream;
+}
+
+std::fstream& operator<<(std::fstream& stream, const PassengerVehicle& object)
+{
+    stream << static_cast<const Vehicle&>(object);
+    int value = object.get_seats();
+    stream.write(reinterpret_cast<const char*>(&value), sizeof(value));
+    return stream;
+}
+
 std::istream& operator>>(std::istream& stream, PassengerVehicle& object)
 {
     int value = 0;

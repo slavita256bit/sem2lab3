@@ -1,4 +1,5 @@
 #pragma once
+#include <fstream>
 #include "PassengerVehicle.h"
 
 #define TROLLEYBUS_TABLE_FORMAT "{:<12}  "
@@ -41,6 +42,8 @@ public:
     bool operator==(const Trolleybus& other) const;
     bool operator!=(const Trolleybus& other) const;
 
+    friend std::fstream& operator>>(std::fstream& stream, Trolleybus& object);
+    friend std::fstream& operator<<(std::fstream& stream, const Trolleybus& object);
     friend std::istream& operator>>(std::istream& stream, Trolleybus& object);
     friend std::ostream& operator<<(std::ostream& stream, const Trolleybus& object);
 };

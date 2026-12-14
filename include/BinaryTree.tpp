@@ -102,6 +102,19 @@ bool BinaryTree<T>::remove()
     return true;
 }
 
+// Перемещающее присваивание
+template<typename T>
+BinaryTree<T>& BinaryTree<T>::operator=(BinaryTree&& other) noexcept
+{
+    if (this != &other)
+    {
+        clear();
+        swap(other);
+    }
+
+    return *this;
+}
+
 // Поменять два дерева местами
 template<typename T>
 void BinaryTree<T>::swap(BinaryTree& other) noexcept

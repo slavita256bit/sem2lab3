@@ -47,6 +47,25 @@ void DumpTruck::print_header(std::ostream& stream) const
 }
 
 // Чтение текстовой записи
+std::fstream& operator>>(std::fstream& stream, DumpTruck& object)
+{
+    stream >> static_cast<CargoVehicle&>(object);
+    double value = 0;
+    stream.read(reinterpret_cast<char*>(&value), sizeof(value));
+    if (!stream.fail())
+        object.set_body_volume(value);
+
+    return stream;
+}
+
+std::fstream& operator<<(std::fstream& stream, const DumpTruck& object)
+{
+    stream << static_cast<const CargoVehicle&>(object);
+    double value = object.get_body_volume();
+    stream.write(reinterpret_cast<const char*>(&value), sizeof(value));
+    return stream;
+}
+
 std::istream& operator>>(std::istream& stream, DumpTruck& object)
 {
     double value = 0;

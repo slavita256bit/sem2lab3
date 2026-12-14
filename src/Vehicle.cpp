@@ -63,6 +63,40 @@ void Vehicle::read_fields(std::istream& stream)
 }
 
 // Чтение текстовой записи
+std::fstream& operator>>(std::fstream& stream, Vehicle& object)
+{
+    int length = 0;
+    stream.read(reinterpret_cast<char*>(&length), sizeof(length));
+    if (length < 1 || length > MAX_LENGTH)
+    {
+        stream.setstate(std::ios::failbit);
+        return stream;
+    }
+
+    String brand(length);
+    stream.read(brand.begin(), length);
+    int year = 0;
+    stream.read(reinterpret_cast<char*>(&year), sizeof(year));
+    if (!stream.fail())
+    {
+        object.set_brand(brand);
+        object.set_year(year);
+    }
+
+    return stream;
+}
+
+std::fstream& operator<<(std::fstream& stream, const Vehicle& object)
+{
+    const String& brand = object.get_brand();
+    int length = brand.get_length();
+    int year = object.get_year();
+    stream.write(reinterpret_cast<const char*>(&length), sizeof(length));
+    stream.write(brand.begin(), length);
+    stream.write(reinterpret_cast<const char*>(&year), sizeof(year));
+    return stream;
+}
+
 std::istream& operator>>(std::istream& stream, Vehicle& object)
 {
     String brand;
