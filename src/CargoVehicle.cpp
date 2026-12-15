@@ -67,8 +67,7 @@ std::fstream& operator<<(std::fstream& stream, const CargoVehicle& object)
 std::istream& operator>>(std::istream& stream, CargoVehicle& object)
 {
     double value = 0;
-    stream >> static_cast<Vehicle&>(object) >> value;
-    if (!stream.fail())
+    if (stream >> static_cast<Vehicle&>(object) >> value)
         object.set_payload(value);
 
     return stream;

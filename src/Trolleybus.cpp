@@ -75,8 +75,7 @@ std::fstream& operator<<(std::fstream& stream, const Trolleybus& object)
 std::istream& operator>>(std::istream& stream, Trolleybus& object)
 {
     double value = 0;
-    stream >> static_cast<PassengerVehicle&>(object) >> value;
-    if (!stream.fail())
+    if (stream >> static_cast<PassengerVehicle&>(object) >> value)
         object.set_battery_capacity(value);
 
     return stream;

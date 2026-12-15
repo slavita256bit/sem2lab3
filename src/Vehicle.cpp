@@ -101,8 +101,7 @@ std::istream& operator>>(std::istream& stream, Vehicle& object)
 {
     String brand;
     int year = 0;
-    stream >> brand;
-    if (stream.fail())
+    if (!(stream >> brand))
         return stream;
 
     int separator = stream.peek();
@@ -112,8 +111,7 @@ std::istream& operator>>(std::istream& stream, Vehicle& object)
         return stream;
     }
 
-    stream >> year;
-    if (!stream.fail())
+    if (stream >> year)
     {
         object.set_brand(brand);
         object.set_year(year);

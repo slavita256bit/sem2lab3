@@ -24,8 +24,7 @@ void FileBin::read(BinaryTree<T>& tree)
     for (int i = 0; i < count && !this->stream.fail(); i++)
     {
         T object;
-        this->stream >> object;
-        if (!this->stream.fail())
+        if (this->stream >> object)
             tree.add(object);
     }
 }

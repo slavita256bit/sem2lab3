@@ -66,8 +66,7 @@ std::fstream& operator<<(std::fstream& stream, const PassengerVehicle& object)
 std::istream& operator>>(std::istream& stream, PassengerVehicle& object)
 {
     int value = 0;
-    stream >> static_cast<Vehicle&>(object) >> value;
-    if (!stream.fail())
+    if (stream >> static_cast<Vehicle&>(object) >> value)
         object.set_seats(value);
 
     return stream;

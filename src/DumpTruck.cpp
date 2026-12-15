@@ -69,8 +69,7 @@ std::fstream& operator<<(std::fstream& stream, const DumpTruck& object)
 std::istream& operator>>(std::istream& stream, DumpTruck& object)
 {
     double value = 0;
-    stream >> static_cast<CargoVehicle&>(object) >> value;
-    if (!stream.fail())
+    if (stream >> static_cast<CargoVehicle&>(object) >> value)
         object.set_body_volume(value);
 
     return stream;

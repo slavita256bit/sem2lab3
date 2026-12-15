@@ -69,8 +69,7 @@ std::fstream& operator<<(std::fstream& stream, const Bus& object)
 std::istream& operator>>(std::istream& stream, Bus& object)
 {
     int value = 0;
-    stream >> static_cast<PassengerVehicle&>(object) >> value;
-    if (!stream.fail())
+    if (stream >> static_cast<PassengerVehicle&>(object) >> value)
         object.set_route(value);
 
     return stream;
