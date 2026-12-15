@@ -49,40 +49,72 @@
   },
   "positions": {
     "classBinaryTree": {
-      "x": -73.38787998365373,
-      "y": 21.682782722443136
+      "x": 2924.4198885250566,
+      "y": -66.83607956860891
     },
     "classBus": {
-      "x": 717.025875739128,
-      "y": 834.225775024259
+      "x": 1026.6666666666667,
+      "y": 906.6666666666666
     },
     "classCargoVehicle": {
-      "x": 207.9885321211384,
-      "y": 505.22521787758853
+      "x": 506.6666666666667,
+      "y": 506.6666666666667
     },
     "classColored": {
       "x": 1375.3578443069737,
       "y": -209.8196976955692
     },
+    "classContainerError": {
+      "x": -705.1743264245086,
+      "y": 197.5003766152927
+    },
     "classDumpTruck": {
-      "x": 157.21804047692478,
-      "y": 834.093692427793
+      "x": 453.50389936012175,
+      "y": 911.208641622612
+    },
+    "classError": {
+      "x": -265.1743264245087,
+      "y": -55.83295671804065
+    },
+    "classErrorFile": {
+      "x": -264.5044952781867,
+      "y": 204.65131640687056
+    },
+    "classFile": {
+      "x": 2213.683068713039,
+      "y": 36.91595645966177
+    },
+    "classFileBin": {
+      "x": 2014.8023758544175,
+      "y": 240.88773748323268
+    },
+    "classFileTxt": {
+      "x": 2415.4541990158127,
+      "y": 260.04036252078157
+    },
+    "classInputError": {
+      "x": 74.02343243867462,
+      "y": 202.24726739564107
+    },
+    "classInteraction": {
+      "x": 2984.140694797668,
+      "y": 650.104405781786
     },
     "classPassengerVehicle": {
-      "x": 897.4347252813784,
-      "y": 458.6510009958539
+      "x": 1266.6666666666667,
+      "y": 506.6666666666667
     },
     "classString": {
       "x": 1569.6897684621783,
       "y": -129.2315396705593
     },
     "classTrolleybus": {
-      "x": 1111.4160705378172,
-      "y": 835.8509372961237
+      "x": 1440.0,
+      "y": 906.6666666666666
     },
     "classVehicle": {
-      "x": 577.5281292646847,
-      "y": -26.125494521528992
+      "x": 957.2901986567427,
+      "y": -132.97975383876647
     },
     "classcolored_1_1Color": {
       "x": 1368.0,
@@ -110,7 +142,39 @@
       "attributes": false,
       "methods": false
     },
+    "classContainerError": {
+      "attributes": false,
+      "methods": false
+    },
     "classDumpTruck": {
+      "attributes": false,
+      "methods": false
+    },
+    "classError": {
+      "attributes": false,
+      "methods": false
+    },
+    "classErrorFile": {
+      "attributes": false,
+      "methods": false
+    },
+    "classFile": {
+      "attributes": false,
+      "methods": false
+    },
+    "classFileBin": {
+      "attributes": false,
+      "methods": false
+    },
+    "classFileTxt": {
+      "attributes": false,
+      "methods": false
+    },
+    "classInputError": {
+      "attributes": false,
+      "methods": false
+    },
+    "classInteraction": {
       "attributes": false,
       "methods": false
     },
@@ -144,7 +208,15 @@
     "classBus": false,
     "classCargoVehicle": false,
     "classColored": true,
+    "classContainerError": false,
     "classDumpTruck": false,
+    "classError": false,
+    "classErrorFile": false,
+    "classFile": false,
+    "classFileBin": false,
+    "classFileTxt": false,
+    "classInputError": false,
+    "classInteraction": false,
     "classPassengerVehicle": false,
     "classString": true,
     "classTrolleybus": false,
@@ -152,6 +224,7 @@
     "classcolored_1_1Color": true,
     "structstd_1_1formatter_3_01String_01_4": true
   },
+  "hiddenRelationTypes": [],
   "connections": [
     {
       "source": "classBinaryTree",
@@ -169,13 +242,46 @@
       }
     },
     {
+      "source": "classCargoVehicle",
+      "target": "classVehicle",
+      "type": "inheritance",
+      "anchors": {
+        "target": {
+          "side": "bottom",
+          "offset": 0.46828234938649593
+        }
+      }
+    },
+    {
+      "source": "classFileBin",
+      "target": "classBinaryTree",
+      "type": "dependency",
+      "anchors": {
+        "source": {
+          "side": "bottom",
+          "offset": 0.5
+        }
+      }
+    },
+    {
+      "source": "classFileTxt",
+      "target": "classBinaryTree",
+      "type": "dependency",
+      "anchors": {
+        "source": {
+          "side": "bottom",
+          "offset": 0.5328607356999424
+        }
+      }
+    },
+    {
       "source": "classPassengerVehicle",
       "target": "classVehicle",
       "type": "inheritance",
       "anchors": {
         "target": {
           "side": "bottom",
-          "offset": 0.5
+          "offset": 0.5497839503916384
         }
       }
     }

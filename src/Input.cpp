@@ -1,7 +1,6 @@
 #include "Input.h"
 #include "InputError.h"
 #include "Vehicle.h"
-#include <charconv>
 #include <cctype>
 #include <cmath>
 #include <iostream>
@@ -9,6 +8,8 @@
 
 namespace input
 {
+    static bool is_english(const String& text);
+
     // Чтение одной строки с ограничением длины
     static String read_line(std::istream& stream, const String& field)
     {
@@ -41,7 +42,7 @@ namespace input
         if (code == static_cast<int>(ErrorCode::EndOfInput) || code == static_cast<int>(ErrorCode::StreamFailure))
             throw;
 
-        std::cout << "Ошибка " << code << " (" << error.get_field() << "): " << error.get_message() << ".\n";
+        std::cerr << "Ошибка " << code << " (" << error.get_field() << "): " << error.get_message() << ".\n";
         std::cout << "Повторите ввод ";
     }
 
@@ -61,56 +62,6 @@ namespace input
                 retry_input(error);
             }
         }
-    }
-
-    // Проверка результата преобразования числа
-    static void check_conversion(const std::from_chars_result& result, const char* end, const String& field)
-    {
-        if (result.ec == std::errc::invalid_argument)
-            throw InputError(ErrorCode::InvalidNumber, "Введите число", field);
-        if (result.ec == std::errc::result_out_of_range)
-            throw InputError(ErrorCode::NumberOverflow, "Число слишком велико", field);
-        if (result.ptr != end)
-            throw InputError(ErrorCode::TrailingCharacters, "Лишние символы после числа", field);
-    }
-
-    /*
-    // Проверка марки с латинскими буквами
-    static bool is_english(const String& text, bool allow_uppercase = true, bool allow_lowercase = true)
-    {
-        bool has_letter = false;
-        for (int i = 0; i < text.get_length(); i++)
-        {
-            char ch = text[i];
-            if (std::isdigit(static_cast<unsigned char>(ch)) || ch == '-')
-                continue;
-
-            if (!((allow_uppercase && ch >= 'A' && ch <= 'Z') || (allow_lowercase && ch >= 'a' && ch <= 'z')))
-                return false;
-
-            has_letter = true;
-        }
-
-        return has_letter;
-    }
-    */
-
-    // Проверка марки с латинскими буквами
-    static bool is_english(const String& text)
-    {
-        bool has_letter = false;
-        for (char ch : text)
-        {
-            if (std::isdigit(static_cast<unsigned char>(ch)) || ch == '-')
-                continue;
-
-            if (!((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')))
-                return false;
-
-            has_letter = true;
-        }
-
-        return has_letter;
     }
 
     // Проверка марки
@@ -156,20 +107,42 @@ namespace input
         }
     }
 
-    // Ввод числа с повтором и проверкой значения
-    template<typename T, typename PrintRange, typename Check>
-    static T read_number(std::istream& stream, const String& field, PrintRange print_range, Check check)
+    // Проверка ввода числа
+    static void check_number(std::istream& stream, const String& field)
+    {
+        if (stream.bad())
+            throw InputError(ErrorCode::StreamFailure, "Ошибка потока ввода", field);
+        if (stream.fail())
+        {
+            if (stream.eof())
+                throw InputError(ErrorCode::EndOfInput, "Конец ввода", field);
+            stream.clear();
+            stream.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            throw InputError(ErrorCode::InvalidNumber, "Введите число", field);
+        }
+
+        int next = stream.peek();
+        if (next != '\n' && next != std::char_traits<char>::eof())
+        {
+            stream.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            throw InputError(ErrorCode::TrailingCharacters, "Лишние символы после числа", field);
+        }
+        if (next == '\n')
+            stream.get();
+    }
+
+    // Ввод целого числа с повтором
+    int read_int(std::istream& stream, int min, int max, const String& field)
     {
         while (true)
         {
-            print_range();
+            std::cout << "(целое число, " << min << ".." << max << "): ";
             try
             {
-                const String line = read_line(stream, field);
-                T value = 0;
-                auto result = std::from_chars(line.begin(), line.end(), value);
-                check_conversion(result, line.end(), field);
-                check(value);
+                int value = 0;
+                stream >> value;
+                check_number(stream, field);
+                check_int(value, min, max, field);
                 return value;
             }
             catch (const InputError& error)
@@ -179,27 +152,83 @@ namespace input
         }
     }
 
-    // Ввод целого числа с повтором
-    int read_int(std::istream& stream, int min, int max, const String& field)
-    {
-        return read_number<int>(stream, field,
-            [min, max] { std::cout << "(целое число, " << min << ".." << max << "): "; },
-            [&](int value) { check_int(value, min, max, field); });
-    }
-
     // Ввод индекса с проверкой формата
     int read_index(std::istream& stream, int count, const String& field)
     {
-        return read_number<int>(stream, field,
-            [count] { std::cout << "(целое число, 0.." << count - 1 << "): "; },
-            [](int) {});
+        while (true)
+        {
+            std::cout << "(целое число, 0.." << count - 1 << "): ";
+            try
+            {
+                int value = 0;
+                stream >> value;
+                check_number(stream, field);
+                return value;
+            }
+            catch (const InputError& error)
+            {
+                retry_input(error);
+            }
+        }
     }
 
     // Ввод положительного числа с повтором
     double read_positive(std::istream& stream, const String& field)
     {
-        return read_number<double>(stream, field,
-            [] { std::cout << "(конечное число больше 0, десятичная точка): "; },
-            [&](double value) { check_positive(value, field); });
+        while (true)
+        {
+            std::cout << "(конечное число больше 0, десятичная точка): ";
+            try
+            {
+                double value = 0;
+                stream >> value;
+                check_number(stream, field);
+                check_positive(value, field);
+                return value;
+            }
+            catch (const InputError& error)
+            {
+                retry_input(error);
+            }
+        }
     }
+
+    // Проверка марки с латинскими буквами
+    static bool is_english(const String& text)
+    {
+        bool has_letter = false;
+        for (char ch : text)
+        {
+            if (std::isdigit(static_cast<unsigned char>(ch)) || ch == '-')
+                continue;
+
+            if (!((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')))
+                return false;
+
+            has_letter = true;
+        }
+
+        return has_letter;
+    }
+
+    /*
+    // Проверка марки с латинскими буквами
+    static bool is_english(const String& text, bool allow_uppercase = true, bool allow_lowercase = true)
+    {
+        bool has_letter = false;
+        for (int i = 0; i < text.get_length(); i++)
+        {
+            char ch = text[i];
+            if (std::isdigit(static_cast<unsigned char>(ch)) || ch == '-')
+                continue;
+
+            if (!((allow_uppercase && ch >= 'A' && ch <= 'Z') || (allow_lowercase && ch >= 'a' && ch <= 'z')))
+                return false;
+
+            has_letter = true;
+        }
+
+        return has_letter;
+    }
+    */
 }
