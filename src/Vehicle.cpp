@@ -1,8 +1,9 @@
 #include "Vehicle.h"
-#include <cctype>
 #include "Input.h"
 #include "InputError.h"
 #include <format>
+
+#define TAB_WIDTH 4
 
 // Получение марки
 const String& Vehicle::get_brand() const
@@ -62,22 +63,14 @@ void Vehicle::read_fields(std::istream& stream)
     this->set_year(input::read_int(stream, MIN_YEAR, CURRENT_YEAR, YEAR_FIELD_NAME));
 }
 
-// Чтение текстовой записи
+// Чтение бинарной записи
 std::fstream& operator>>(std::fstream& stream, Vehicle& object)
 {
-    int length = 0;
-    stream.read(reinterpret_cast<char*>(&length), sizeof(length));
-    if (length < 1 || length > MAX_LENGTH)
-    {
-        stream.setstate(std::ios::failbit);
-        return stream;
-    }
-
-    String brand(length);
-    stream.read(brand.begin(), length);
+    String brand;
     int year = 0;
+    stream >> brand;
     stream.read(reinterpret_cast<char*>(&year), sizeof(year));
-    if (!stream.fail())
+    if (stream)
     {
         object.set_brand(brand);
         object.set_year(year);
@@ -86,31 +79,21 @@ std::fstream& operator>>(std::fstream& stream, Vehicle& object)
     return stream;
 }
 
+// Запись бинарной записи
 std::fstream& operator<<(std::fstream& stream, const Vehicle& object)
 {
-    const String& brand = object.get_brand();
-    int length = brand.get_length();
     int year = object.get_year();
-    stream.write(reinterpret_cast<const char*>(&length), sizeof(length));
-    stream.write(brand.begin(), length);
+    stream << object.get_brand();
     stream.write(reinterpret_cast<const char*>(&year), sizeof(year));
     return stream;
 }
 
+// Чтение текстовой записи
 std::istream& operator>>(std::istream& stream, Vehicle& object)
 {
-    String brand;
+    char brand[MAX_LENGTH + 1]{};
     int year = 0;
-    if (!(stream >> brand))
-        return stream;
-
-    int separator = stream.peek();
-    if (separator == std::char_traits<char>::eof() || !std::isspace(static_cast<unsigned char>(separator)))
-    {
-        stream.setstate(std::ios::failbit);
-        return stream;
-    }
-
+    stream.getline(brand, MAX_LENGTH + 1, '\t');
     if (stream >> year)
     {
         object.set_brand(brand);
@@ -129,7 +112,9 @@ void Vehicle::print_row(std::ostream& stream) const
 // Запись полей в текстовом формате
 std::ostream& operator<<(std::ostream& stream, const Vehicle& object)
 {
-    return stream << object.get_brand() << ' ' << object.get_year();
+    const String& brand = object.get_brand();
+    int padding = MAX_LENGTH + TAB_WIDTH - (brand.get_length() / TAB_WIDTH + 1) * TAB_WIDTH;
+    return stream << brand << '\t' << std::format("{:>{}}{:<4}  ", "", padding, object.get_year());
 }
 
 // Сравнение года выпуска

@@ -1,20 +1,15 @@
 #pragma once
+#include <limits>
 
 // Чтение дерева
 template<typename T>
 void FileTxt::read(BinaryTree<T>& tree)
 {
-    int count = 0;
-    this->stream >> count;
-    if (count < 0)
-        this->stream.setstate(std::ios::failbit);
-
-    for (int i = 0; i < count && !this->stream.fail(); i++)
+    T object;
+    while (static_cast<std::istream&>(this->stream) >> object)
     {
-        T object;
-        static_cast<std::istream&>(this->stream) >> object;
-        if (!this->stream.fail())
-            tree.add(object);
+        tree.add(object);
+        this->stream.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     }
 }
 
@@ -22,11 +17,6 @@ void FileTxt::read(BinaryTree<T>& tree)
 template<typename T>
 void FileTxt::write(const BinaryTree<T>& tree)
 {
-    this->stream << tree.size() << '\n';
     for (const T& object : iterate(tree))
-    {
         static_cast<std::ostream&>(this->stream) << object << '\n';
-        if (this->stream.fail())
-            return;
-    }
 }

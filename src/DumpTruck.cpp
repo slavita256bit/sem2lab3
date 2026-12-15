@@ -85,7 +85,7 @@ void DumpTruck::print_row(std::ostream& stream) const
 // Запись полей в текстовом формате
 std::ostream& operator<<(std::ostream& stream, const DumpTruck& object)
 {
-    return stream << static_cast<const CargoVehicle&>(object) << ' ' << std::format("{}", object.get_body_volume());
+    return stream << static_cast<const CargoVehicle&>(object) << std::format("{:<10}  ", std::format("{}", object.get_body_volume()));
 }
 
 // Сравнение объёма кузова

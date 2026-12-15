@@ -91,7 +91,7 @@ void Trolleybus::print_row(std::ostream& stream) const
 // Запись полей в текстовом формате
 std::ostream& operator<<(std::ostream& stream, const Trolleybus& object)
 {
-    return stream << static_cast<const PassengerVehicle&>(object) << ' ' << std::format("{}", object.get_battery_capacity());
+    return stream << static_cast<const PassengerVehicle&>(object) << std::format("{:<12}  ", std::format("{}", object.get_battery_capacity()));
 }
 
 // Сравнение ёмкости аккумулятора

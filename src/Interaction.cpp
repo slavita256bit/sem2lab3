@@ -8,7 +8,9 @@
 #include "Trolleybus.h"
 #include "ErrorFile.h"
 
-#define TEXT_FILE_PATH "transport.txt"
+#define DUMP_TRUCK_FILE_PATH "dump_trucks.txt"
+#define BUS_FILE_PATH "buses.txt"
+#define TROLLEYBUS_FILE_PATH "trolleybuses.txt"
 #define BINARY_FILE_PATH "transport.bin"
 
 // Выбор источника данных
@@ -24,7 +26,6 @@ void select_source(BinaryTree<DumpTruck>& dump_trucks, BinaryTree<Bus>& buses, B
             return;
 
         bool text = source == 1;
-        String path = input::read_path(std::cin, text ? TEXT_FILE_PATH : BINARY_FILE_PATH);
         try
         {
             BinaryTree<DumpTruck> loaded_dump_trucks;
@@ -33,13 +34,22 @@ void select_source(BinaryTree<DumpTruck>& dump_trucks, BinaryTree<Bus>& buses, B
 
             if (text)
             {
-                FileTxt file(path, std::ios::in);
-                file.read(loaded_dump_trucks);
-                file.read(loaded_buses);
-                file.read(loaded_trolleybuses);
+                std::cout << "Самосвалы. ";
+                String dump_truck_path = input::read_path(std::cin, DUMP_TRUCK_FILE_PATH);
+                std::cout << "Автобусы. ";
+                String bus_path = input::read_path(std::cin, BUS_FILE_PATH);
+                std::cout << "Троллейбусы. ";
+                String trolleybus_path = input::read_path(std::cin, TROLLEYBUS_FILE_PATH);
+                FileTxt dump_truck_file(dump_truck_path, std::ios::in);
+                FileTxt bus_file(bus_path, std::ios::in);
+                FileTxt trolleybus_file(trolleybus_path, std::ios::in);
+                dump_truck_file.read(loaded_dump_trucks);
+                bus_file.read(loaded_buses);
+                trolleybus_file.read(loaded_trolleybuses);
             }
             else
             {
+                String path = input::read_path(std::cin, BINARY_FILE_PATH);
                 FileBin file(path, std::ios::in);
                 file.read(loaded_dump_trucks);
                 file.read(loaded_buses);
@@ -77,16 +87,24 @@ bool confirm_exit(BinaryTree<DumpTruck>& dump_trucks, BinaryTree<Bus>& buses, Bi
     bool text = target == 1;
     try
     {
-        String path = input::read_path(std::cin, text ? TEXT_FILE_PATH : BINARY_FILE_PATH);
         if (text)
         {
-            FileTxt file(path, std::ios::out);
-            file.write(dump_trucks);
-            file.write(buses);
-            file.write(trolleybuses);
+            std::cout << "Самосвалы. ";
+            String dump_truck_path = input::read_path(std::cin, DUMP_TRUCK_FILE_PATH);
+            std::cout << "Автобусы. ";
+            String bus_path = input::read_path(std::cin, BUS_FILE_PATH);
+            std::cout << "Троллейбусы. ";
+            String trolleybus_path = input::read_path(std::cin, TROLLEYBUS_FILE_PATH);
+            FileTxt dump_truck_file(dump_truck_path, std::ios::out);
+            FileTxt bus_file(bus_path, std::ios::out);
+            FileTxt trolleybus_file(trolleybus_path, std::ios::out);
+            dump_truck_file.write(dump_trucks);
+            bus_file.write(buses);
+            trolleybus_file.write(trolleybuses);
         }
         else
         {
+            String path = input::read_path(std::cin, BINARY_FILE_PATH);
             FileBin file(path, std::ios::out);
             file.write(dump_trucks);
             file.write(buses);

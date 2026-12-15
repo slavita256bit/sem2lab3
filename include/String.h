@@ -107,6 +107,9 @@ public:
     friend bool operator<=(const String& a, const String& b);                                       // Сравнение строк
     friend bool operator>=(const String& a, const String& b);                                       // Сравнение строк
 
+    friend std::fstream& operator>>(std::fstream& stream, String& s);                               // Чтение строки из бинарного файла
+    friend std::fstream& operator<<(std::fstream& stream, const String& s);                         // Запись строки в бинарный файл
+
     friend std::istream& operator>>(std::istream& stream, String& s);                               // Ввод строки
     friend std::ostream& operator<<(std::ostream& stream, const String& s);                         // Вывод строки
 

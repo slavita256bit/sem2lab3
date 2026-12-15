@@ -84,7 +84,7 @@ void CargoVehicle::print_row(std::ostream& stream) const
 // Запись полей в текстовом формате
 std::ostream& operator<<(std::ostream& stream, const CargoVehicle& object)
 {
-    return stream << static_cast<const Vehicle&>(object) << ' ' << std::format("{}", object.get_payload());
+    return stream << static_cast<const Vehicle&>(object) << std::format("{:<8}  ", std::format("{}", object.get_payload()));
 }
 
 // Равенство всех полей

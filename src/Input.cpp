@@ -93,7 +93,7 @@ namespace input
     {
         while (true)
         {
-            std::cout << "(1–" << MAX_LENGTH << " символов, латинские буквы, можно цифры и дефис): ";
+            std::cout << "(1–" << MAX_LENGTH << " символов, латинские буквы, можно цифры, пробел и дефис): ";
             try
             {
                 String brand = read_line(stream, BRAND_FIELD_NAME);
@@ -140,7 +140,8 @@ namespace input
             try
             {
                 int value = 0;
-                stream >> value;
+                if (!(stream >> value))
+                    throw InputError(ErrorCode::StreamFailure, "Ошибка потока ввода", field);
                 check_number(stream, field);
                 check_int(value, min, max, field);
                 return value;
@@ -161,7 +162,8 @@ namespace input
             try
             {
                 int value = 0;
-                stream >> value;
+                if (!(stream >> value))
+                    throw InputError(ErrorCode::StreamFailure, "Ошибка потока ввода", field);
                 check_number(stream, field);
                 return value;
             }
@@ -181,7 +183,8 @@ namespace input
             try
             {
                 double value = 0;
-                stream >> value;
+                if (!(stream >> value))
+                    throw InputError(ErrorCode::StreamFailure, "Ошибка потока ввода", field);
                 check_number(stream, field);
                 check_positive(value, field);
                 return value;
@@ -199,7 +202,7 @@ namespace input
         bool has_letter = false;
         for (char ch : text)
         {
-            if (std::isdigit(static_cast<unsigned char>(ch)) || ch == '-')
+            if (std::isdigit(static_cast<unsigned char>(ch)) || ch == '-' || ch == ' ')
                 continue;
 
             if (!((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')))
@@ -219,7 +222,7 @@ namespace input
         for (int i = 0; i < text.get_length(); i++)
         {
             char ch = text[i];
-            if (std::isdigit(static_cast<unsigned char>(ch)) || ch == '-')
+            if (std::isdigit(static_cast<unsigned char>(ch)) || ch == '-' || ch == ' ')
                 continue;
 
             if (!((allow_uppercase && ch >= 'A' && ch <= 'Z') || (allow_lowercase && ch >= 'a' && ch <= 'z')))

@@ -85,7 +85,7 @@ void Bus::print_row(std::ostream& stream) const
 // Запись полей в текстовом формате
 std::ostream& operator<<(std::ostream& stream, const Bus& object)
 {
-    return stream << static_cast<const PassengerVehicle&>(object) << ' ' << object.get_route();
+    return stream << static_cast<const PassengerVehicle&>(object) << std::format("{:<7}  ", object.get_route());
 }
 
 // Сравнение номера маршрута

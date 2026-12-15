@@ -1,6 +1,7 @@
 #include "String.h"
 #include <algorithm>
 #include <iterator>
+#include <fstream>
 
 // Выделение памяти под строку длины new_length
 void String::allocate(int new_length)
@@ -197,6 +198,32 @@ String operator+(const String& a, const char* b)
 String operator+(const char* a, const String& b)
 {
     return String(a) + b;
+}
+
+// Чтение строки из бинарного файла
+std::fstream& operator>>(std::fstream& stream, String& s)
+{
+    char buffer[MAX_LENGTH + 1]{};
+    stream.read(buffer, MAX_LENGTH);
+    if (stream)
+        s = buffer;
+
+    return stream;
+}
+
+// Запись строки в бинарный файл
+std::fstream& operator<<(std::fstream& stream, const String& s)
+{
+    if (s.get_length() > MAX_LENGTH)
+    {
+        stream.setstate(std::ios::failbit);
+        return stream;
+    }
+
+    char buffer[MAX_LENGTH]{};
+    std::copy(s.begin(), s.end(), buffer);
+    stream.write(buffer, MAX_LENGTH);
+    return stream;
 }
 
 // Ввод строки

@@ -232,8 +232,8 @@
       "type": "association",
       "anchors": {
         "source": {
-          "side": "bottom",
-          "offset": 0.5
+          "side": "left",
+          "offset": 0.2961227423297172
         },
         "target": {
           "side": "top",
